@@ -34,7 +34,7 @@
                 <div class="xl:hidden" x-data="{ menuFixed: false, open: false }" @keydown.escape.window="open = false"
                     x-init="window.addEventListener('scroll', () => menuFixed = window.scrollY > 150, { passive: true })" :class="menuFixed ? 'fixed right-4 top-4 z-50' : 'relative'">
                     <button
-                        class="bg-brand-red flex cursor-pointer items-center gap-2 px-4 py-3 text-xs font-black uppercase text-white"
+                        class="bg-brand-red flex cursor-pointer items-center gap-2 px-4 py-3 text-xs uppercase text-white"
                         type="button" @click="open = !open" :aria-expanded="open" aria-controls="mobile-menu"
                         aria-label="{{ __('site.navigation.menu') }}">
                         {{ __('site.navigation.menu') }}
@@ -50,7 +50,7 @@
                         x-data="staggerFade({ duration: 0.25 })">
                         @foreach ($navigation as $item)
                             <a href="{{ $item['url'] }}" @class([
-                                'hover:bg-brand-ink block border-b border-white/10 px-5 py-4 text-sm font-black uppercase text-white transition last:border-b-0',
+                                'hover:bg-brand-ink block border-b border-white/10 px-5 py-4 text-sm  uppercase text-white transition last:border-b-0',
                                 'bg-brand-ink' => request()->routeIs('*.' . $item['key']),
                             ]) @click="open = false">
                                 {{ $item['label'] }}
@@ -68,7 +68,7 @@
                         @foreach ($navigation as $item)
                             <div class="first:[&>a]:pl-8 last:[&>a]:pr-8 hover:[&_div.absolute]:block">
                                 <a @class([
-                                    'hover:bg-brand-ink hover:text-white min-w-max max-w-50 flex justify-center items-center flex-1 clamp-[py,0,4] text-center text-xs font-black uppercase transition clamp-[pl,0,4] clamp-[pr,1.5,3.5]',
+                                    'hover:bg-brand-ink hover:text-white min-w-max max-w-50 flex justify-center items-center flex-1 clamp-[py,0,4] text-center text-xs  uppercase transition clamp-[pl,0,4] clamp-[pr,1.5,3.5]',
                                     'bg-brand-ink text-white' => request()->routeIs('*.' . $item['key']),
                                 ]) href="{{ $item['url'] }}">
                                     {{-- <span class="flex gap-0.5"> --}}

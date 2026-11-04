@@ -10,14 +10,14 @@
 
 <div x-data="scrollReveal" {{ $attributes->class('text-center mb-4 text-white')->class($class) }}>
     <h{{ $level }} @class([
-        'clamp-[text,2xl,4xl] font-bold' => !$prominent,
+        'clamp-[text,2xl,4xl] font-black' => !$prominent,
         'clamp-[text,4xl,6xl] font-black' => $prominent,
         $titleClass,
     ])>
-        {{ $title }}
+        {!! $title !!}
         </h{{ $level }}>
 
         @if ($subtitle)
-            <p @class([$subtitleClass])>{{ $subtitle }}</p>
+            <div @class([$subtitleClass])>{!! $subtitle !!}</div>
         @endif
 </div>

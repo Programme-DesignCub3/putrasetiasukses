@@ -30,9 +30,7 @@
 
             <x-site.section-heading
                 class="max-w-4/5 absolute left-1/2 top-1/2 z-20 w-full -translate-x-1/2 -translate-y-1/2 drop-shadow-2xl"
-                :level="1" title="Steel Ready to Ship. Your Project Stays on Schedule."
-                subtitle="We've been a trusted steel stockiest and distributor since 1993 — supplying plates, structural profiles, and SNI-certified construction materials with delivery across Indonesia."
-                prominent />
+                :level="1" :title="__('home.hero_title')" :subtitle="__('home.hero_subtitle')" prominent />
 
         </section>
 
@@ -41,7 +39,7 @@
             <x-site.section-heading class="text-brand-red! uppercase" :title="__('home.about_title')" />
 
             <div class="flex flex-col justify-center">
-                <div class="clamp-[text,xs,base] text-balance leading-relaxed">
+                <div class="clamp-[text,xs,base] text-justify leading-relaxed">
                     {!! __('about.section-1') !!}
                 </div>
             </div>
@@ -57,7 +55,7 @@
             <x-site.layout.container class="bg-brand-red" as="div">
                 <x-site.section-heading :title="__('home.advantages_title')" :subtitle="__('home.advantages_subtitle')" />
 
-                <div class="my-4 md:grid flex flex-col gap-4 pt-8 md:grid-cols-2">
+                <div class="my-4 flex flex-col gap-4 pt-8 md:grid md:grid-cols-2">
                     @foreach ($advantages as $advantage)
                         <div class="flex items-center gap-4 rounded-xl bg-white p-5 py-4">
 
@@ -65,8 +63,8 @@
                                 <x-dynamic-component class="size-6" component="lucide-{{ $advantage['icon'] }}" />
                             </div>
 
-                            <div class="text-brand-red">
-                                <h3 class="text-lg font-bold">{{ $advantage['copy'] }}</h3>
+                            <div class="">
+                                <h3 class="clamp-[text,xs,base]">{{ $advantage['copy'] }}</h3>
                                 {{-- <p>{{ $advantage['copy'] }}</p> --}}
                             </div>
                         </div>

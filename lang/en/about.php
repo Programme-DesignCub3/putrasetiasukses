@@ -4,12 +4,14 @@ return [
     'title' => 'About Us',
 
     'headline' => "30+Years as Indonesia's Trusted Steel Distribution Partner",
-    'subheadline' => 'Since 1993, PT Putra Setia Sukses Bersama has helped contractors, fabricators, and industrial operators across Indonesia get the right steel — right spec, right time, right price.',
+    'subheadline' => 'Since 1993, PT Putra Setia Sukses Bersama has helped contractors, fabricators, and industrial operators across Indonesia get the right steel — <br/> right spec, right time, right price.',
 
     'section-1' => "
-    <p>We don't just sell steel. Over three decades, we've built long-term relationships with clients who keep coming back—not because they have no other options, but because they know we deliver on our word. </p>
-    <p>From high-rise construction projects in Jakarta to manufacturing operations in the Tangerang industrial belt, materials from our warehouse have become part of the infrastructure that Indonesia is built on.</p>
-    <p>We partner directly with Krakatau Steel and other certified national manufacturers — meaning every product we distribute meets quality standards west and behind without hesitation.</p>
+    We don't just sell steel. Over three decades, we've built long-term relationships with clients who keep coming back—not because they have no other options, but because they know we deliver on our word.
+    From high-rise construction projects in Jakarta to manufacturing operations in the Tangerang industrial belt, materials from our warehouse have become part of the infrastructure that Indonesia is built on.
+    We partner directly with Krakatau Steel and other certified national manufacturers — meaning every product we distribute meets quality standards west and behind without hesitation.
+
+
     ",
     'vision' => [
         'title' => 'Vision',

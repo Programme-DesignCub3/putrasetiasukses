@@ -10,7 +10,7 @@
                 <h1 class="clamp-[text,xl,4xl] font-black">{{ $headline }} </h1>
             @endif
             @if (!empty($subheadline))
-                <p class="">{{ $subheadline }}</p>
+                <p class="">{!! $subheadline !!}</p>
             @endif
         </div>
     </div>

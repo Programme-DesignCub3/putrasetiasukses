@@ -14,10 +14,8 @@
 
         <x-site.layout.container class="clamp-[py,48px,72px]">
             <div class="max-w-3xl">
-                <x-site.section-heading :level="2" :title="__('products.title')" />
-                <p class="mt-6 text-base font-semibold leading-relaxed text-zinc-600 sm:text-lg">
-                    {{ __('products.intro') }}
-                </p>
+                <x-site.section-heading class="text-left!" titleClass="text-brand-red!" subtitleClass="text-black!"
+                    :level="2" :title="__('products.title')" subtitle="{{ __('products.intro') }}" />
             </div>
 
             <livewire:product-list />

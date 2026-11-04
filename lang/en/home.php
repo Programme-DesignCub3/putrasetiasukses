@@ -1,8 +1,8 @@
 <?php
 
 return [
-    'hero_title' => 'Steel Ready to Ship. Your Project Stays on Schedule.',
-    'hero_subtitle' => "We've been a trusted steel stockiest and distributor since 1993 — supplying plates, structural profiles, and SNI-certified construction materials with delivery across Indonesia.",
+    'hero_title' => 'Steel Ready to Ship. <br /> Your Project Stays on Schedule.',
+    'hero_subtitle' => "We've been a trusted steel stockiest and distributor since 1993 — supplying plates, structural profiles, <br /> and SNI-certified construction materials with delivery across Indonesia.",
     // 'testimonial_title' => 'Testimonials',
     'partners_title' => 'Our Partners',
     'projects_title' => 'Our Projects',

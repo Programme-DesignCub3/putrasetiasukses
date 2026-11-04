@@ -1,8 +1,8 @@
 <?php
 
 return [
-    'hero_title' => 'Plat Lembaran',
-    'hero_subtitle' => 'Plat Hitam - Plat Putih - Plat Galvanil',
+    'hero_title' => 'Steel Ready to Ship. <br /> Your Project Stays on Schedule.',
+    'hero_subtitle' => "We've been a trusted steel stockiest and distributor since 1993 — supplying plates, structural profiles, <br /> and SNI-certified construction materials with delivery across Indonesia.",
     // 'testimonial_title' => 'Kata Mereka',
     'partners_title' => 'Partner Kami',
     'projects_title' => 'Proyek Kami',

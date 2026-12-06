@@ -18,7 +18,9 @@
             {{ __('site.back') }}
         </a>
 
-        <img class="aspect-16/7 w-full object-cover" src="{{ $article->image_url }}" alt="{{ $article->title }}"
+        <img class="aspect-16/7 w-full bg-zinc-100 object-cover" src="{{ $article->image_url }}" alt="{{ $article->title }}"
+            loading="eager" fetchpriority="high" decoding="async"
+            onerror="this.onerror=null;this.src='{{ asset('assets/placeholder-image.svg') }}';this.classList.remove('object-cover');this.classList.add('object-contain','p-8');"
             style="view-transition-name: article-image-{{ $article->id }}">
 
         <article class="mt-8">

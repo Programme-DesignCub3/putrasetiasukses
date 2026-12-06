@@ -164,6 +164,14 @@ class Product extends Model implements HasMedia, HasRichContent, Sortable
             ?: asset('assets/placeholder-image.svg');
     }
 
+    public function getMainImageSrcsetAttribute(): ?string
+    {
+        $thumb = $this->main_thumb_url;
+        $web = $this->main_image_url;
+
+        return $thumb !== $web ? "{$thumb} 600w, {$web} 1600w" : null;
+    }
+
     /**
      * @return array<int, array<string, string>>
      */

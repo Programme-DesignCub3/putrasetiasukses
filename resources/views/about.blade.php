@@ -18,11 +18,11 @@
                 <div class="overflow-hidden rounded-xl max-lg:aspect-4/3 lg:relative lg:min-h-96">
                     <img class="h-full w-full object-cover lg:absolute lg:inset-0"
                         src="{{ asset('assets/about/about-1.jpg') }}" alt="Material baja {{ __('site.company_name') }}"
-                        loading="eager" decoding="async" fetchpriority="high">
+                        width="3024" height="4032" loading="eager" decoding="async" fetchpriority="high">
                 </div>
 
                 <div class="flex flex-col justify-center">
-                    <img class="w-44 max-w-full sm:w-56" src="{{ asset('assets/logo.png') }}" alt="{{ __('site.company_name') }} logo" loading="lazy" decoding="async">
+                    <img class="w-44 max-w-full sm:w-56" src="{{ asset('assets/logo.png') }}" alt="{{ __('site.company_name') }} logo" width="280" height="31" loading="lazy" decoding="async">
 
                     <div class="mt-6 flex max-w-2xl flex-col gap-4 text-sm leading-relaxed text-zinc-700 sm:text-base">
                         {!! __('about.section-1') !!}

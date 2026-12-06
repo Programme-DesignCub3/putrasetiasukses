@@ -5,8 +5,10 @@
     <a class="block" href="{{ route('products.show', $product) }}">
         <div class="shadow-top overflow-hidden rounded-2xl bg-zinc-100">
             <img class="aspect-video w-full object-cover transition duration-300 group-hover:scale-105"
-                src="{{ $product->main_thumb_url }}" alt="{{ $product->name }}" loading="lazy" decoding="async"
-                onerror="this.onerror=null;this.src='{{ asset('assets/placeholder-image.svg') }}';this.classList.remove('object-cover');this.classList.add('object-contain','p-6');"
+                src="{{ $product->main_thumb_url }}"
+                @if ($product->main_image_srcset) srcset="{{ $product->main_image_srcset }}" sizes="(min-width: 1024px) 20vw, (min-width: 640px) 45vw, 90vw" @endif
+                alt="{{ $product->name }}" width="1600" height="900" loading="lazy" decoding="async"
+                data-fallback="{{ asset('assets/placeholder-image.svg') }}" data-fallback-remove="object-cover" data-fallback-add="object-contain p-6"
                 style="view-transition-name: product-image-{{ $product->id }}">
         </div>
 

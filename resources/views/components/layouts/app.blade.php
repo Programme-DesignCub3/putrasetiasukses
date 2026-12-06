@@ -43,12 +43,12 @@
     @livewireStyles
 </head>
 
-<body {{ $attributes->merge(['class' => 'font-montserrat']) }}>
+<body {{ $attributes->merge(['class' => 'font-montserrat']) }} data-image-fallback="{{ asset('assets/placeholder-image.svg') }}">
     <x-site.layout.header />
 
     {{ $slot }}
 
-    <x-site.whatsapp-button />
+    {{-- <x-site.whatsapp-button /> --}}
 
     <x-site.layout.footer />
 

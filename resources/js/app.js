@@ -3,6 +3,31 @@ import "./bootstrap";
 
 const COOKIE_CONSENT_KEY = "pssb_cookie_consent_v1";
 
+document.addEventListener(
+    "error",
+    (event) => {
+        const img = event.target;
+
+        if (!(img instanceof HTMLImageElement) || !img.dataset.fallback) return;
+
+        const fallback = img.dataset.fallback || document.body.dataset.imageFallback;
+
+        if (!fallback || img.src === fallback) return;
+
+        img.dataset.fallback = "";
+        img.src = fallback;
+
+        if (img.dataset.fallbackRemove) {
+            img.classList.remove(...img.dataset.fallbackRemove.split(" ").filter(Boolean));
+        }
+
+        if (img.dataset.fallbackAdd) {
+            img.classList.add(...img.dataset.fallbackAdd.split(" ").filter(Boolean));
+        }
+    },
+    true,
+);
+
 document.addEventListener("alpine:init", () => {
     Alpine.data("cookieConsent", () => ({
         visible: false,

@@ -4,8 +4,10 @@
     class="group flex h-full w-full flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
     <a class="block overflow-hidden bg-zinc-100" href="{{ route('projects.show', $project) }}">
         <img class="aspect-4/3 w-full object-cover transition duration-300 group-hover:scale-105"
-            src="{{ $project->main_thumb_url }}" alt="{{ $project->name }}" loading="lazy" decoding="async"
-            onerror="this.onerror=null;this.src='{{ asset('assets/placeholder-image.svg') }}';this.classList.remove('object-cover');this.classList.add('object-contain','p-8');"
+            src="{{ $project->main_thumb_url }}"
+            @if ($project->main_image_srcset) srcset="{{ $project->main_image_srcset }}" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" @endif
+            alt="{{ $project->name }}" width="1600" height="1200" loading="lazy" decoding="async"
+            data-fallback="{{ asset('assets/placeholder-image.svg') }}" data-fallback-remove="object-cover" data-fallback-add="object-contain p-8"
             style="view-transition-name: project-image-{{ $project->id }}">
     </a>
 

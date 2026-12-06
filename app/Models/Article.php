@@ -150,4 +150,12 @@ class Article extends Model implements HasMedia, HasRichContent
             ?: $this->getFirstMediaUrl(self::ImageCollection)
             ?: asset('assets/placeholder-image.svg');
     }
+
+    public function getImageSrcsetAttribute(): ?string
+    {
+        $thumb = $this->image_thumb_url;
+        $web = $this->image_url;
+
+        return $thumb !== $web ? "{$thumb} 900w, {$web} 1600w" : null;
+    }
 }

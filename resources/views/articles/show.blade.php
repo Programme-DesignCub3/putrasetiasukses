@@ -18,9 +18,10 @@
             {{ __('site.back') }}
         </a>
 
-        <img class="aspect-16/7 w-full bg-zinc-100 object-cover" src="{{ $article->image_url }}" alt="{{ $article->title }}"
-            loading="eager" fetchpriority="high" decoding="async"
-            onerror="this.onerror=null;this.src='{{ asset('assets/placeholder-image.svg') }}';this.classList.remove('object-cover');this.classList.add('object-contain','p-8');"
+        <img class="aspect-16/7 w-full bg-zinc-100 object-cover" src="{{ $article->image_url }}"
+            @if ($article->image_srcset) srcset="{{ $article->image_srcset }}" sizes="(min-width: 1024px) 72rem, 100vw" @endif
+            alt="{{ $article->title }}" width="1600" height="700" loading="eager" fetchpriority="high" decoding="async"
+            data-fallback="{{ asset('assets/placeholder-image.svg') }}" data-fallback-remove="object-cover" data-fallback-add="object-contain p-8"
             style="view-transition-name: article-image-{{ $article->id }}">
 
         <article class="mt-8">

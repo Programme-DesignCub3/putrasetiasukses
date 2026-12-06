@@ -33,8 +33,8 @@
                                 <button class="cursor-pointer overflow-clip rounded-xl" type="button"
                                     @click="open({{ $globalIndex }})">
                                     <img class="aspect-square w-full bg-zinc-100 object-cover" src="{{ $image['url'] }}"
-                                        alt="{{ $image['alt'] }}" loading="lazy" decoding="async"
-                                        onerror="this.onerror=null;this.src='{{ asset('assets/placeholder-image.svg') }}';this.classList.remove('object-cover');this.classList.add('object-contain','p-4');">
+                                        alt="{{ $image['alt'] }}" width="900" height="900" loading="lazy" decoding="async"
+                                        data-fallback="{{ asset('assets/placeholder-image.svg') }}" data-fallback-remove="object-cover" data-fallback-add="object-contain p-4">
                                 </button>
                             @endforeach
                         </div>
@@ -57,10 +57,10 @@
                     <x-lucide-x class="size-4" stroke-width="3" />
                 </button>
                 <img class="about-lb-image max-h-[90vh] max-w-[95vw] rounded object-contain drop-shadow-2xl"
-                    x-bind:src="currentImage?.url" x-bind:alt="currentImage?.alt" x-show="imageLoaded && currentImage"
+                    x-bind:src="currentImage?.url" x-bind:alt="currentImage?.alt" width="1600" height="1200" decoding="async" x-show="imageLoaded && currentImage"
                     x-transition:enter="transition duration-200" x-transition:enter-start="opacity-0"
                     x-transition:enter-end="opacity-100" @load="imageLoaded = true"
-                    onerror="this.onerror=null;this.src='{{ asset('assets/placeholder-image.svg') }}';" alt="">
+                    data-fallback="{{ asset('assets/placeholder-image.svg') }}" alt="">
             </div>
             <template x-if="images.length > 1">
                 <div class="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 gap-2">

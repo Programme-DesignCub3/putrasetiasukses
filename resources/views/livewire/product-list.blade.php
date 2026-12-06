@@ -1,4 +1,5 @@
-<div class="list-container">
+<div class="list-container" x-data
+    x-on:category-selected.window="$nextTick(() => { $el.querySelector('[data-active-category]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); $refs.productResults?.scrollIntoView({ block: 'start', behavior: 'smooth' }); })">
     @if (!$compact)
         <div class="relative flex-1">
             <input class="w-full bg-zinc-200 px-4 py-3 pr-10 text-sm font-semibold text-black placeholder-zinc-500"
@@ -9,7 +10,8 @@
     @endif
 
     <div class="{{ $compact ? '' : 'mt-4' }} category-slider-nav" data-category-slider>
-        <x-site.slider-nav class="slider-nav-prev" direction="prev" />
+        <x-site.slider-nav class="slider-nav-prev text-white! rounded-full bg-[#4a4181]" iconClass="size-6!"
+            direction="prev" />
         <div class="category-slider-swiper swiper min-w-0 flex-1">
             <div class="swiper-wrapper items-center">
                 <div class="swiper-slide w-fit!">
@@ -17,7 +19,7 @@
                         'rounded-full border px-4 py-2 text-sm font-semibold transition',
                         'bg-brand-red text-white' => $categorySlug === '',
                         'text-zinc-700 hover:bg-zinc-300 cursor-pointer' => $categorySlug !== '',
-                    ])
+                    ]) @if ($categorySlug === '') data-active-category @endif
                         @if ($categorySlug !== '') wire:click="$set('categorySlug', '')" @endif>
                         {{ __('products.all_categories') }}
                     </button>
@@ -29,7 +31,7 @@
                             'bg-brand-red text-white' => $categorySlug == $category->slug,
                             ' text-zinc-700 hover:bg-zinc-300 cursor-pointer' =>
                                 $categorySlug != $category->slug,
-                        ])
+                        ]) @if ($categorySlug === $category->slug) data-active-category @endif
                             @if ($categorySlug !== $category->slug) wire:click="$set('categorySlug', '{{ $category->slug }}')" @endif>
                             {{ $category->name }}
                         </button>
@@ -37,11 +39,14 @@
                 @endforeach
             </div>
         </div>
-        <x-site.slider-nav class="slider-nav-next" direction="next" />
+        <x-site.slider-nav class="slider-nav-next text-white! rounded-full bg-[#4a4181]" iconClass="size-6!"
+            direction="next" />
     </div>
 
     @php
         $selectedCategory = $this->selectedCategory;
+        $activeCategoryIndex = $this->categories->search(fn ($category) => $category->slug === $categorySlug);
+        $activeCategoryIndex = $activeCategoryIndex === false ? 0 : $activeCategoryIndex + 1;
     @endphp
 
     @if ($selectedCategory && filled($selectedCategory->description))
@@ -57,21 +62,28 @@
         </div>
     @endif
 
-    <div class="mt-6 flex items-center justify-center py-12" wire:loading.delay>
-        <x-lucide-loader-circle class="text-brand-red h-8 w-8 animate-spin" />
-    </div>
+    <div class="relative mt-6 scroll-mt-24" x-ref="productResults">
+        <div class="absolute inset-0 z-10 hidden items-center justify-center bg-white/60" wire:loading.flex
+            role="status" aria-label="Loading">
+            <x-lucide-loader-circle
+                class="text-brand-red h-8 w-8 animate-spin motion-reduce:[animation-duration:6s]" />
+        </div>
 
-    <div class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3" wire:loading.class="opacity-50"
-        x-data="staggerList">
-        @forelse ($products as $product)
-            <div wire:key="product-{{ $product->id }}">
-                <x-products.product-card :product="$product" />
-            </div>
-        @empty
-            <p class="py-12 text-center text-base font-semibold text-zinc-500 sm:col-span-2 lg:col-span-3">
-                {{ __('products.no_results') }}
-            </p>
-        @endforelse
+        <div @class([
+            'grid grid-cols-2 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3',
+            'lg:grid-cols-5' => $compact,
+        ]) wire:loading.class="opacity-50" x-data="staggerList" data-stagger-from="{{ $activeCategoryIndex }}"
+            data-stagger-step="0.045">
+            @forelse ($products as $product)
+                <div wire:key="product-{{ $product->id }}">
+                    <x-products.product-card :product="$product" />
+                </div>
+            @empty
+                <p class="col-span-full mx-auto py-12 text-center text-base font-semibold text-zinc-500">
+                    {{ __('products.no_results') }}
+                </p>
+            @endforelse
+        </div>
     </div>
 
     @if ($compact)

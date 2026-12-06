@@ -82,16 +82,19 @@ document.addEventListener("alpine:init", () => {
         },
     }));
 
+    const prefersReducedMotion = () =>
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     Alpine.data("scrollReveal", (keyframes = {}) => ({
         init() {
+            if (prefersReducedMotion()) return;
+
             const fromY = keyframes.y?.[0] ?? 24;
             const rect = this.$el.getBoundingClientRect();
             const isInViewport =
                 rect.top < window.innerHeight && rect.bottom > 0;
 
-            if (isInViewport) {
-                return;
-            }
+            if (isInViewport) return;
 
             this.$el.style.opacity = "0";
             this.$el.style.transform = `translateY(${fromY}px)`;
@@ -103,7 +106,15 @@ document.addEventListener("alpine:init", () => {
                     animate(
                         this.$el,
                         { opacity: [0, 1], y: [fromY, 0], ...keyframes },
-                        { duration: 0.5, easing: "ease-out" },
+                        {
+                            duration: 0.5,
+                            ease: "easeOut",
+                            onComplete: () => {
+                                this.$el.style.opacity = "";
+                                this.$el.style.transform = "";
+                                this.$el.style.willChange = "";
+                            },
+                        },
                     );
                 },
                 { amount: 0.2 },
@@ -111,48 +122,19 @@ document.addEventListener("alpine:init", () => {
         },
     }));
 
-    Alpine.data("staggerFade", (options = {}) => ({
-        init() {
-            inView(
-                this.$el,
-                () => {
-                    const children = [...this.$el.children];
-
-                    if (
-                        children.every(
-                            (child) =>
-                                parseFloat(getComputedStyle(child).opacity) >
-                                0.9,
-                        )
-                    ) {
-                        return;
-                    }
-
-                    animate(
-                        children,
-                        { opacity: [0, 1], y: [50, 0] },
-                        {
-                            delay: stagger(0.1, { ease: "easeIn" }),
-                            ...options,
-                        },
-                    );
-                },
-                { amount: 0.15 },
-            );
-        },
-    }));
-
     Alpine.data("galleryLightbox", (options = {}) => ({
         isOpen: false,
+        imageOpacity: 1,
         images: options.images ?? [],
         currentIndex: 0,
         activeThumb: null,
+        transitionTimeout: null,
         scale: 1,
         panX: 0,
         panY: 0,
 
         get currentImage() {
-            return this.images[this.currentIndex];
+            return this.images[this.currentIndex] ?? null;
         },
 
         get transformStyle() {
@@ -164,9 +146,24 @@ document.addEventListener("alpine:init", () => {
             return Math.round(this.scale * 100);
         },
 
+        resetZoom() {
+            this.scale = 1;
+            this.panX = 0;
+            this.panY = 0;
+        },
+
         open(thumbEl, index) {
+            if (!this.images[index]) return;
+
             this.activeThumb = thumbEl;
             this.currentIndex = index;
+            this.imageOpacity = 1;
+            this.resetZoom();
+
+            if (prefersReducedMotion()) {
+                this.isOpen = true;
+                return;
+            }
 
             animateView(
                 () => {
@@ -177,10 +174,15 @@ document.addEventListener("alpine:init", () => {
         },
 
         close() {
+            clearTimeout(this.transitionTimeout);
+
             const thumb = this.activeThumb;
-            this.scale = 1;
-            this.panX = 0;
-            this.panY = 0;
+            this.resetZoom();
+
+            if (prefersReducedMotion()) {
+                this.isOpen = false;
+                return;
+            }
 
             animateView(
                 () => {
@@ -190,20 +192,40 @@ document.addEventListener("alpine:init", () => {
             ).add(".lightbox-image", thumb);
         },
 
+        transitionTo(index) {
+            if (index === this.currentIndex || !this.images[index]) return;
+
+            clearTimeout(this.transitionTimeout);
+            this.resetZoom();
+
+            if (prefersReducedMotion()) {
+                this.currentIndex = index;
+                return;
+            }
+
+            this.imageOpacity = 0;
+            this.transitionTimeout = setTimeout(() => {
+                this.currentIndex = index;
+                requestAnimationFrame(() => {
+                    this.imageOpacity = 1;
+                });
+            }, 120);
+        },
+
+        goTo(index) {
+            this.transitionTo(index);
+        },
+
         next() {
-            this.currentIndex = (this.currentIndex + 1) % this.images.length;
-            this.scale = 1;
-            this.panX = 0;
-            this.panY = 0;
+            if (this.images.length === 0) return;
+            this.transitionTo((this.currentIndex + 1) % this.images.length);
         },
 
         prev() {
-            this.currentIndex =
-                (this.currentIndex - 1 + this.images.length) %
-                this.images.length;
-            this.scale = 1;
-            this.panX = 0;
-            this.panY = 0;
+            if (this.images.length === 0) return;
+            this.transitionTo(
+                (this.currentIndex - 1 + this.images.length) % this.images.length,
+            );
         },
 
         toggleZoom(event) {
@@ -248,6 +270,10 @@ document.addEventListener("alpine:init", () => {
                 this.scale = newScale;
             }
         },
+
+        destroy() {
+            clearTimeout(this.transitionTimeout);
+        },
     }));
 
     Alpine.data("aboutGallery", (options = {}) => ({
@@ -257,10 +283,12 @@ document.addEventListener("alpine:init", () => {
         currentIndex: 0,
 
         get currentImage() {
-            return this.images[this.currentIndex];
+            return this.images[this.currentIndex] ?? null;
         },
 
         open(index) {
+            if (!this.images[index]) return;
+
             this.currentIndex = index;
             this.imageLoaded = false;
 
@@ -289,11 +317,13 @@ document.addEventListener("alpine:init", () => {
         },
 
         next() {
+            if (this.images.length === 0) return;
             this.currentIndex = (this.currentIndex + 1) % this.images.length;
             this.imageLoaded = false;
         },
 
         prev() {
+            if (this.images.length === 0) return;
             this.currentIndex =
                 (this.currentIndex - 1 + this.images.length) %
                 this.images.length;
@@ -301,6 +331,7 @@ document.addEventListener("alpine:init", () => {
         },
 
         goTo(index) {
+            if (!this.images[index]) return;
             this.currentIndex = index;
             this.imageLoaded = false;
         },
@@ -309,12 +340,77 @@ document.addEventListener("alpine:init", () => {
     Alpine.data("staggerList", (options = {}) => ({
         observer: null,
         ready: false,
+        lastFrom: null,
+
+        animateChildren(children, mode = "page") {
+            if (children.length === 0) return;
+
+            const from = this.$el.dataset.staggerFrom ?? null;
+            const originChanged = this.lastFrom !== null && from !== this.lastFrom;
+            const useOrigin = mode !== "page" || originChanged;
+
+            this.lastFrom = from;
+
+            const step = Number(this.$el.dataset.staggerStep ?? 0.05);
+            let delay = stagger(step, { ease: "easeOut" });
+            let fromY = 20;
+
+            if (useOrigin && from !== null) {
+                const style = getComputedStyle(this.$el);
+                const grid = [
+                    style.gridTemplateColumns.split(" ").length,
+                    style.gridTemplateRows.split(" ").length,
+                ];
+                delay = stagger(step, {
+                    grid,
+                    from:
+                        from === "center"
+                            ? "center"
+                            : Math.abs(Number(from)) % children.length,
+                });
+                fromY = 36;
+            }
+
+            animate(
+                children,
+                { opacity: [0, 1], y: [fromY, 0] },
+                {
+                    delay,
+                    ease: "easeOut",
+                    onComplete: () => {
+                        children.forEach((child) => {
+                            child.style.opacity = "";
+                            child.style.transform = "";
+                        });
+                    },
+                    ...options,
+                },
+            );
+        },
 
         init() {
+            if (prefersReducedMotion()) return;
+
+            const children = [...this.$el.children];
+            const rect = this.$el.getBoundingClientRect();
+            const isInViewport =
+                rect.top < window.innerHeight && rect.bottom > 0;
+
+            if (!isInViewport) {
+                children.forEach((child) => {
+                    child.style.opacity = "0";
+                    child.style.transform = "translateY(50px)";
+                });
+            }
+
             inView(
                 this.$el,
                 () => {
+                    if (this.ready) return;
                     this.ready = true;
+
+                    this.lastFrom = this.$el.dataset.staggerFrom ?? null;
+                    this.animateChildren([...this.$el.children], "initial");
                 },
                 { amount: 0.15 },
             );
@@ -322,17 +418,15 @@ document.addEventListener("alpine:init", () => {
             this.observer = new MutationObserver(() => {
                 if (!this.ready) return;
 
-                const children = [...this.$el.children];
-                if (children.length === 0) return;
+                const items = [...this.$el.children];
+                if (items.length === 0) return;
 
-                animate(
-                    children,
-                    { opacity: [0, 1], y: [50, 0] },
-                    {
-                        delay: stagger(0.1, { ease: "easeIn" }),
-                        ...options,
-                    },
-                );
+                items.forEach((child) => {
+                    child.style.opacity = "0";
+                    child.style.transform = "translateY(20px)";
+                });
+
+                this.animateChildren(items, "page");
             });
             this.observer.observe(this.$el, { childList: true });
         },
@@ -342,32 +436,6 @@ document.addEventListener("alpine:init", () => {
         },
     }));
 
-    Alpine.data("heroSlider", () => ({
-        activeTitle: "",
-
-        init() {
-            const titles = [
-                ...this.$el.querySelectorAll("[data-hero-title]"),
-            ].map((el) => el.textContent);
-
-            this.activeTitle = titles[0] ?? "";
-
-            const poll = () => {
-                const swiperEl = this.$el.querySelector(".home-hero");
-
-                if (swiperEl?.swiper) {
-                    swiperEl.swiper.on("slideChange", () => {
-                        this.activeTitle =
-                            titles[swiperEl.swiper.realIndex] ?? "";
-                    });
-                } else {
-                    setTimeout(poll, 100);
-                }
-            };
-
-            setTimeout(poll, 100);
-        },
-    }));
 });
 
 const hasSliders = () =>
@@ -375,7 +443,6 @@ const hasSliders = () =>
         [
             ".home-hero",
             ".home-testimonials-swiper",
-            ".home-partners-swiper",
             ".gallery-slider",
             "[data-gallery]",
             "[data-featured-articles]",

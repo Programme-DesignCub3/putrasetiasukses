@@ -47,29 +47,6 @@ export function initHomeSliders() {
             },
         });
     }
-
-    if (document.querySelector(".home-partners-swiper")) {
-        new Swiper(".home-partners-swiper", {
-            modules: [Navigation, Autoplay],
-            loop: true,
-            slidesPerView: 2,
-            autoplay: {
-                delay: 2500,
-                disableOnInteraction: true,
-            },
-            navigation: {
-                nextEl: ".home-partners-button-next",
-                prevEl: ".home-partners-button-prev",
-            },
-            spaceBetween: 20,
-            breakpoints: {
-                640: {
-                    slidesPerView: 4,
-                    spaceBetween: 40,
-                },
-            },
-        });
-    }
 }
 
 export function initAboutSlider() {

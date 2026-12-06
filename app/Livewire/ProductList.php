@@ -31,6 +31,10 @@ class ProductList extends Component
         if (in_array($property, ['search', 'categorySlug'])) {
             $this->resetPage();
         }
+
+        if ($property === 'categorySlug') {
+            $this->dispatch('category-selected');
+        }
     }
 
     #[Computed]
@@ -71,7 +75,7 @@ class ProductList extends Component
             $products->whereHas('categories', fn ($q) => $q->where('product_categories.slug', $this->categorySlug));
         }
 
-        $perPage = $this->compact ? 6 : $this->perPage;
+        $perPage = $this->compact ? 5 : $this->perPage;
 
         return view('livewire.product-list', [
             'products' => $products->ordered()->paginate($perPage),

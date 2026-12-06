@@ -9,6 +9,11 @@
                 "artisan",
                 "boost:mcp"
             ]
+        },
+        "motion": {
+            "type": "remote",
+            "url": "https://mcp.motion.dev/plus",
+            "enabled": true
         }
     }
 }

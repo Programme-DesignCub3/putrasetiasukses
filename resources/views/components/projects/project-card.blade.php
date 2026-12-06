@@ -1,7 +1,7 @@
 @props(['project'])
 
 <article
-    class="group flex h-full flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+    class="group flex h-full w-full flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
     <a class="block overflow-hidden bg-zinc-100" href="{{ route('projects.show', $project) }}">
         <img class="aspect-4/3 w-full object-cover transition duration-300 group-hover:scale-105"
             src="{{ $project->main_thumb_url }}" alt="{{ $project->name }}" loading="lazy" decoding="async"

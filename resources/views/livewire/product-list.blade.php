@@ -1,5 +1,4 @@
-<div class="list-container" x-data
-    x-on:category-selected.window="$nextTick(() => { $el.querySelector('[data-active-category]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); $refs.productResults?.scrollIntoView({ block: 'start', behavior: 'smooth' }); })">
+<div class="list-container" x-data>
     @if (!$compact)
         <div class="relative flex-1">
             <input class="w-full bg-zinc-200 px-4 py-3 pr-10 text-sm font-semibold text-black placeholder-zinc-500"

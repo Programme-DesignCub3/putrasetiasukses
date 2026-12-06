@@ -31,10 +31,6 @@ class ProductList extends Component
         if (in_array($property, ['search', 'categorySlug'])) {
             $this->resetPage();
         }
-
-        if ($property === 'categorySlug') {
-            $this->dispatch('category-selected');
-        }
     }
 
     #[Computed]

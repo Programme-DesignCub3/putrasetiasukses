@@ -41,7 +41,7 @@ return [
             'creatorId' => '',
             'title' => '',
             'description' => '',
-            'image' => env('SEO_IMAGE', 'https://placehold.co/1200x630/ba0000/ffffff?text=PT+Putra+Setia+Sukses+Bersama'),
+            'image' => env('SEO_IMAGE', rtrim(env('APP_URL', 'https://putrasetiasukses.test'), '/').'/assets/og-default.jpg'),
             'imageAlt' => '',
         ],
         Generators\OpenGraphGenerator::class => [
@@ -51,7 +51,7 @@ return [
             'title' => '',
             'description' => '',
             'images' => [
-                env('SEO_IMAGE', 'https://placehold.co/1200x630/ba0000/ffffff?text=PT+Putra+Setia+Sukses+Bersama'),
+                env('SEO_IMAGE', rtrim(env('APP_URL', 'https://putrasetiasukses.test'), '/').'/assets/og-default.jpg'),
             ],
             'audio' => [],
             'videos' => [],
@@ -68,7 +68,7 @@ return [
             'name' => '',
             'description' => '',
             'images' => [
-                env('SEO_IMAGE', 'https://placehold.co/1200x630/ba0000/ffffff?text=PT+Putra+Setia+Sukses+Bersama'),
+                env('SEO_IMAGE', rtrim(env('APP_URL', 'https://putrasetiasukses.test'), '/').'/assets/og-default.jpg'),
             ],
             'url' => null, // null to use current url
             'custom' => [],

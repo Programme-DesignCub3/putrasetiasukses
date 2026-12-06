@@ -48,7 +48,7 @@
 
     {{ $slot }}
 
-    {{-- <x-site.whatsapp-button /> --}}
+    <x-site.whatsapp-button />
 
     <x-site.layout.footer />
 

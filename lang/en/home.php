@@ -4,11 +4,29 @@ return [
     'hero_title' => 'Steel Ready to Ship. <br /> Your Project Stays on Schedule.',
     'hero_subtitle' => "We've been a trusted steel stockiest and distributor since 1993 — supplying plates, structural profiles, <br /> and SNI-certified construction materials with delivery across Indonesia.",
     // 'testimonial_title' => 'Testimonials',
-    'partners_title' => 'Our Partners',
+    'partners_title' => 'Our Partner',
     'projects_title' => 'Our Projects',
     'about_title' => 'About Us',
     'advantages_title' => 'OUR ADVANTAGES',
-    'advantages_subtitle' => 'Why Customers Choose PT Putra Setia Sukses Bersama',
+    'cta_title' => 'Ready to Get Started?',
+    'cta_text' => 'Looking for reliable steel solutions? Our team is here to help you find the right materials for your needs.',
+    'catalog_title' => 'Product Catalog',
+    'catalog_subtitle' => 'Browse our range of steel products',
+    'catalog_view_all' => 'View All Categories',
+    'product_section_title' => 'Our Products',
+    'gallery_title' => 'Our Gallery',
+    'gallery_subtitle' => 'More Than Steel, We Deliver Confidence',
+    'request_quotation' => 'Request Quotation',
+    'explore_products' => 'Explore Products',
+    'advantages_subtitle' => 'Why Choose PT Putra Setia Sukses Bersama?',
+
+    'advantages' => [
+        ['title' => 'Quality Products', 'copy' => 'Trusted quality steel materials'],
+        ['title' => 'Competitive Pricing', 'copy' => 'Best value for your needs'],
+        ['title' => 'Ready Stock', 'copy' => 'Reliable product availability'],
+        ['title' => 'Sales Support', 'copy' => 'Fast response from our team'],
+        ['title' => 'Nationwide Delivery', 'copy' => 'Shipping across Indonesia'],
+    ],
 
     'benefits' => [
 

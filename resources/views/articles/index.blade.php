@@ -14,7 +14,7 @@
         {{-- <x-site.layout.page-hero :title="__('articles.title')" :image="asset('assets/home/sector-2.png')" /> --}}
 
         <x-site.layout.container class="clamp-[py,10,14]">
-            <x-site.section-heading class="text-left!" titleClass="text-brand-red!" :level="2" :title="__('articles.latest')" />
+            <x-site.section-heading class="text-left!" titleClass="text-brand-red!" :level="1" :title="__('articles.latest')" />
 
             <div class="relative mt-8 rounded-2xl bg-white clamp-[p,3,6] shadow-lg ring-1 ring-black/5" data-featured-articles>
                 <div class="featured-articles-swiper swiper">

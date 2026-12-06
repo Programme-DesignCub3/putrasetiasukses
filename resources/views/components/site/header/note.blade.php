@@ -5,9 +5,9 @@
             <p class="truncate font-medium">Trusted Steel Solutions Since 1993</p>
         </div>
         <div class="flex shrink-0 items-center clamp-[gap,2.5,4]">
-            <p class="flex items-center gap-1">
+            <p class="hidden items-center gap-1 sm:flex">
                 <x-lucide-map-pin class="clamp-[size,3.5,4] shrink-0" aria-hidden="true" />
-                <span class="whitespace-nowrap">Tanggerang</span>
+                <span class="whitespace-nowrap">Tangerang</span>
             </p>
             <p class="flex items-center gap-1">
                 <x-lucide-phone class="clamp-[size,3.5,4] shrink-0" aria-hidden="true" />

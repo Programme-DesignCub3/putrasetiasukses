@@ -1,21 +1,16 @@
 @props([
-    'icon' => '',
+    'icon' => 'star',
     'title' => '',
     'copy' => '',
 ])
 
-<article class="flex flex-col items-center text-center">
-    <div class="brand-icon">
-        @if ($icon === 'warehouse')
-            <x-lucide-warehouse />
-        @elseif ($icon === 'tag')
-            <x-lucide-tag />
-        @elseif ($icon === 'clock')
-            <x-lucide-clock />
-        @else
-            <x-lucide-thumbs-up />
-        @endif
+<div class="flex items-center gap-4 sm:items-start sm:gap-3">
+    <div
+        class="bg-brand-red flex size-12 shrink-0 items-center justify-center rounded-md text-white shadow-sm sm:size-auto sm:rounded-lg sm:p-2.5">
+        <x-dynamic-component :component="'lucide-' . $icon" class="size-6 sm:size-5" stroke-width="2.5" />
     </div>
-    <h2 class="mt-5 max-w-56 text-base font-black leading-tight">{{ $title }}</h2>
-    <p class="mt-2 max-w-56 text-sm font-semibold leading-snug text-white/85">{{ $copy }}</p>
-</article>
+    <div class="min-w-0">
+        <p class="text-lg font-bold leading-tight text-brand-red sm:text-sm">{{ $title }}</p>
+        <p class="mt-0.5 text-sm leading-snug text-brand-red/80 sm:mt-1 sm:text-[13px]">{{ $copy }}</p>
+    </div>
+</div>

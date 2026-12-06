@@ -47,20 +47,20 @@
 
                 <div class="mt-6 space-y-3 text-lg font-semibold text-zinc-600">
                     @if ($project->client)
-                        <p><span class="font-black text-black">Klien:</span> {{ $project->client }}</p>
+                        <p><span class="font-black text-black">{{ __('projects.client') }}:</span> {{ $project->client }}</p>
                     @endif
                     @if ($project->location)
-                        <p><span class="font-black text-black">Lokasi:</span> {{ $project->location }}</p>
+                        <p><span class="font-black text-black">{{ __('projects.location') }}:</span> {{ $project->location }}</p>
                     @endif
                     @if ($project->completion_date)
-                        <p><span class="font-black text-black">Selesai:</span>
+                        <p><span class="font-black text-black">{{ __('projects.completed') }}:</span>
                             {{ $project->completion_date->isoFormat('MMMM Y') }}</p>
                     @endif
                 </div>
 
                 <div class="mt-8">
                     <h2 class="section-title">{{ __('projects.description') }}</h2>
-                    <div class="max-h-115 mt-6 overflow-y-auto pr-4 text-lg font-medium leading-relaxed text-zinc-700">
+                    <div class="mt-6 text-lg font-medium leading-relaxed text-zinc-700">
                         @foreach (preg_split('/\R+/', $project->description) as $paragraph)
                             <p class="mb-6 last:mb-0">{{ $paragraph }}</p>
                         @endforeach

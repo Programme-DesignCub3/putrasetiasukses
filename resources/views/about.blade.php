@@ -11,14 +11,16 @@
 
 <x-layouts.app>
     <main>
-        <x-site.layout.page-hero :title="__('about.title')" :headline="__('about.headline')" :subheadline="__('about.subheadline')" :image="asset('assets/about/about-header.png')" />
+        <x-site.layout.page-hero :title="__('about.title')" :headline="__('about.headline')" :subheadline="__('about.subheadline')" :image="asset('assets/about/about-header-1600.webp')" />
 
         <x-site.layout.container class="clamp-[py,10,16]">
             <div class="grid grid-cols-1 gap-6 overflow-hidden rounded-2xl bg-white p-4 shadow-lg ring-1 ring-black/5 sm:p-6 lg:grid-cols-[38%_1fr] lg:gap-10 lg:p-8">
                 <div class="overflow-hidden rounded-xl max-lg:aspect-4/3 lg:relative lg:min-h-96">
                     <img class="h-full w-full object-cover lg:absolute lg:inset-0"
-                        src="{{ asset('assets/about/about-1.jpg') }}" alt="Material baja {{ __('site.company_name') }}"
-                        width="3024" height="4032" loading="eager" decoding="async" fetchpriority="high">
+                        src="{{ asset('assets/about/about-1-1200.webp') }}"
+                        srcset="{{ asset('assets/about/about-1-800.webp') }} 800w, {{ asset('assets/about/about-1-1200.webp') }} 1200w"
+                        sizes="(min-width: 1024px) 38vw, 100vw" alt="Material baja {{ __('site.company_name') }}"
+                        width="1200" height="1600" loading="eager" decoding="async">
                 </div>
 
                 <div class="flex flex-col justify-center">

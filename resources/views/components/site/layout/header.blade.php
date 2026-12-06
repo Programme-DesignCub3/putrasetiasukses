@@ -13,7 +13,7 @@
     <x-site.header.note />
     <x-site.layout.container class="clamp-[py,4,7] max-w-384! mx-auto px-4">
         <div class="clamp-[gap,4,8] flex items-center justify-between">
-            <div class="clamp-[gap,2,4] flex min-w-0 items-center">
+            <div class="clamp-[gap,2,4] flex min-w-0 flex-1 items-center">
                 <button
                     class="clamp-[size,9,10] inline-flex shrink-0 items-center justify-center rounded-lg border border-zinc-200 text-black transition hover:bg-zinc-50 xl:hidden"
                     type="button" @click="open = !open" :aria-expanded="open" aria-controls="mobile-menu"
@@ -26,20 +26,22 @@
                     <x-site.logo />
                 </a>
                 <div class="min-w-0 uppercase leading-tight">
-                    <p class="clamp-[text,0.72rem,1.75rem] font-semibold text-zinc-950">
+                    <p class="clamp-[text,0.72rem,1.75rem] font-semibold leading-tight text-zinc-950">
                         PT Putra Setia Sukses Bersama
                     </p>
-                    <p class="clamp-[text,0.55rem,sm] mt-0.5 hidden text-zinc-600 sm:block">
+                    <p class="clamp-[text,0.55rem,sm] mt-0.5 text-zinc-600">
                         {{ __('site.tagline') }}
                     </p>
                 </div>
             </div>
 
-            <div class="clamp-[gap,2,3] flex min-w-0 flex-1 items-center justify-end">
+            <div class="clamp-[gap,2,3] flex shrink-0 items-center justify-end lg:min-w-0 lg:flex-1">
                 <div class="hidden w-full min-w-0 lg:block">
                     <x-site.header.search id="header-search-desktop" />
                 </div>
-                <x-site.language-switcher />
+                <div class="shrink-0">
+                    <x-site.language-switcher />
+                </div>
             </div>
         </div>
     </x-site.layout.container>

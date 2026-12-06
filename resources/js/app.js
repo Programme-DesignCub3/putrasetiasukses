@@ -149,7 +149,6 @@ document.addEventListener("alpine:init", () => {
 
     Alpine.data("galleryLightbox", (options = {}) => ({
         isOpen: false,
-        imageOpacity: 1,
         images: options.images ?? [],
         currentIndex: 0,
         activeThumb: null,
@@ -182,7 +181,6 @@ document.addEventListener("alpine:init", () => {
 
             this.activeThumb = thumbEl;
             this.currentIndex = index;
-            this.imageOpacity = 1;
             this.resetZoom();
 
             if (prefersReducedMotion()) {
@@ -222,19 +220,7 @@ document.addEventListener("alpine:init", () => {
 
             clearTimeout(this.transitionTimeout);
             this.resetZoom();
-
-            if (prefersReducedMotion()) {
-                this.currentIndex = index;
-                return;
-            }
-
-            this.imageOpacity = 0;
-            this.transitionTimeout = setTimeout(() => {
-                this.currentIndex = index;
-                requestAnimationFrame(() => {
-                    this.imageOpacity = 1;
-                });
-            }, 120);
+            this.currentIndex = index;
         },
 
         goTo(index) {
@@ -303,7 +289,6 @@ document.addEventListener("alpine:init", () => {
 
     Alpine.data("aboutGallery", (options = {}) => ({
         isOpen: false,
-        imageLoaded: false,
         images: options.images ?? [],
         currentIndex: 0,
 
@@ -315,7 +300,6 @@ document.addEventListener("alpine:init", () => {
             if (!this.images[index]) return;
 
             this.currentIndex = index;
-            this.imageLoaded = false;
 
             const swiper = document.querySelector(".gallery-slider")?.swiper;
             if (swiper?.autoplay) swiper.autoplay.stop();
@@ -344,21 +328,17 @@ document.addEventListener("alpine:init", () => {
         next() {
             if (this.images.length === 0) return;
             this.currentIndex = (this.currentIndex + 1) % this.images.length;
-            this.imageLoaded = false;
         },
 
         prev() {
             if (this.images.length === 0) return;
             this.currentIndex =
-                (this.currentIndex - 1 + this.images.length) %
-                this.images.length;
-            this.imageLoaded = false;
+                (this.currentIndex - 1 + this.images.length) % this.images.length;
         },
 
         goTo(index) {
             if (!this.images[index]) return;
             this.currentIndex = index;
-            this.imageLoaded = false;
         },
     }));
 
@@ -366,6 +346,7 @@ document.addEventListener("alpine:init", () => {
         observer: null,
         ready: false,
         lastFrom: null,
+        lastKey: null,
 
         animateChildren(children, mode = "page") {
             if (children.length === 0) return;
@@ -435,6 +416,7 @@ document.addEventListener("alpine:init", () => {
                     this.ready = true;
 
                     this.lastFrom = this.$el.dataset.staggerFrom ?? null;
+                    this.lastKey = this.$el.dataset.staggerKey ?? null;
                     this.animateChildren([...this.$el.children], "initial");
                 },
                 { amount: 0.15 },
@@ -445,6 +427,19 @@ document.addEventListener("alpine:init", () => {
 
                 const items = [...this.$el.children];
                 if (items.length === 0) return;
+
+                const key = this.$el.dataset.staggerKey ?? null;
+
+                if (key !== null && key === this.lastKey) {
+                    items.forEach((child) => {
+                        child.style.opacity = "";
+                        child.style.transform = "";
+                    });
+
+                    return;
+                }
+
+                this.lastKey = key;
 
                 items.forEach((child) => {
                     child.style.opacity = "0";
@@ -466,34 +461,25 @@ document.addEventListener("alpine:init", () => {
 const hasSliders = () =>
     document.querySelector(
         [
-            ".home-hero",
-            ".home-testimonials-swiper",
             ".gallery-slider",
             "[data-gallery]",
             "[data-featured-articles]",
             "[data-category-slider]",
-            "[data-home-projects]",
         ].join(","),
     );
 
 if (hasSliders()) {
     import("./sliders").then(
         ({
-            initHeroSlider,
-            initHomeSliders,
             initAboutSlider,
             initProductGalleries,
             initFeaturedArticlesSlider,
             initCategorySlider,
-            initHomeProjectSlider,
         }) => {
             const run = () => {
-                initHeroSlider();
-                initHomeSliders();
                 initAboutSlider();
                 initProductGalleries();
                 initFeaturedArticlesSlider();
-                initHomeProjectSlider();
             };
 
             const initAll = () => {

@@ -8,7 +8,7 @@ return [
         'PT Putra Setia Sukses Bersama adalah stockist dan distributor aneka jenis material besi dan baja untuk kebutuhan konstruksi, manufaktur, dan proyek industri.'
     ),
 
-    'image' => env('SEO_IMAGE', 'https://placehold.co/1200x630/ba0000/ffffff?text=PT+Putra+Setia+Sukses+Bersama'),
+    'image' => env('SEO_IMAGE', rtrim(env('APP_URL', 'https://putrasetiasukses.test'), '/').'/assets/og-default.jpg'),
 
     'keywords' => [
         'material besi',

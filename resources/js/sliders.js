@@ -4,50 +4,14 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import {
     Autoplay,
-    EffectFade,
     FreeMode,
     Navigation,
     Pagination,
     Thumbs,
 } from "swiper/modules";
 
-export function initHeroSlider() {
-    if (document.querySelector(".home-hero")) {
-        new Swiper(".home-hero", {
-            modules: [Navigation, Pagination, Autoplay, EffectFade],
-            loop: true,
-
-            speed: 800,
-            autoplay: {
-                delay: 5000,
-                disableOnInteraction: false,
-            },
-            navigation: {
-                nextEl: ".home-hero-button-next",
-                prevEl: ".home-hero-button-prev",
-            },
-        });
-    }
-}
-
-export function initHomeSliders() {
-    if (document.querySelector(".home-testimonials-swiper")) {
-        new Swiper(".home-testimonials-swiper", {
-            modules: [Pagination, Autoplay],
-            loop: true,
-            spaceBetween: 10,
-            autoHeight: true,
-            autoplay: {
-                delay: 4000,
-                disableOnInteraction: false,
-            },
-            pagination: {
-                el: ".home-testimonials-pagination",
-                clickable: true,
-            },
-        });
-    }
-}
+const prefersReducedMotion = () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function initAboutSlider() {
     const container = document.querySelector(".about-gallery-nav");
@@ -62,10 +26,12 @@ export function initAboutSlider() {
         modules: [Navigation, Autoplay],
         loop: true,
         speed: 300,
-        autoplay: {
-            delay: 5000,
-            disableOnInteraction: false,
-        },
+        autoplay: prefersReducedMotion()
+            ? false
+            : {
+                  delay: 5000,
+                  disableOnInteraction: false,
+              },
         navigation: {
             nextEl: container.querySelector(".slider-nav-next"),
             prevEl: container.querySelector(".slider-nav-prev"),
@@ -172,46 +138,6 @@ export function initCategorySlider() {
         navigation: {
             nextEl: container.querySelector(".slider-nav-next"),
             prevEl: container.querySelector(".slider-nav-prev"),
-        },
-    });
-}
-
-export function initHomeProjectSlider() {
-    const container = document.querySelector("[data-home-projects]");
-
-    if (!container) return;
-
-    const swiperEl = container.querySelector(".home-projects-swiper");
-
-    if (!swiperEl) return;
-
-    new Swiper(swiperEl, {
-        modules: [Navigation, Autoplay],
-        slidesPerView: 1.15,
-        spaceBetween: 12,
-        autoplay: {
-            delay: 4000,
-            disableOnInteraction: false,
-        },
-        navigation: {
-            nextEl: container.querySelector(".slider-nav-next"),
-            prevEl: container.querySelector(".slider-nav-prev"),
-        },
-        breakpoints: {
-            480: {
-                slidesPerView: 1.6,
-                spaceBetween: 14,
-            },
-            640: {
-                slidesPerView: 2.2,
-                spaceBetween: 16,
-            },
-            1024: {
-                slidesPerView: 3,
-            },
-            1280: {
-                slidesPerView: 4,
-            },
         },
     });
 }

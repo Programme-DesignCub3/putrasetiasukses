@@ -10,8 +10,8 @@
 
 <div x-data="scrollReveal" {{ $attributes->class('text-center clamp-[mb,4,6] text-white')->class($class) }}>
     <h{{ $level }} @class([
-        'clamp-[text,2xl,4xl] font-black leading-tight' => !$prominent,
-        'clamp-[text,3xl,6xl] font-black leading-tight' => $prominent,
+        'clamp-[text,2xl,4xl] font-semibold leading-tight' => !$prominent,
+        'clamp-[text,3xl,6xl] font-semibold leading-tight' => $prominent,
         $titleClass,
     ])>
         {!! $title !!}

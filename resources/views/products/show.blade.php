@@ -47,7 +47,7 @@
 @endphp
 
 <x-layouts.app active-section="products" x-data="galleryLightbox({ images: {{ Illuminate\Support\Js::from($productGallery) }} })">
-    <x-site.layout.container class="clamp-[py,4px,80px] px-4">
+    <x-site.layout.container class="clamp-[pb,10,16] clamp-[pt,6,8] px-4">
         <a class="text-brand-red hover:text-brand-red-dark mb-6 inline-flex items-center gap-2 text-sm font-bold uppercase transition"
             href="{{ route('products.index') }}">
             <x-lucide-arrow-left class="size-4" stroke-width="3" />

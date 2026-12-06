@@ -1,13 +1,15 @@
 <div class="list-container">
     <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
         <div class="relative flex-1">
+            <label class="sr-only" for="article-search">{{ __('articles.search') }}</label>
             <input class="w-full bg-zinc-200 px-4 py-3 pr-10 text-sm font-semibold text-black placeholder-zinc-500"
-                type="search" wire:model.live.debounce.300ms="search" placeholder="{{ __('articles.search') }}">
+                id="article-search" type="search" wire:model.live.debounce.300ms="search" placeholder="{{ __('articles.search') }}">
             <x-lucide-search class="pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-zinc-500" />
         </div>
 
+        <label class="sr-only" for="article-category">{{ __('articles.all_categories') }}</label>
         <select class="w-full bg-zinc-200 px-4 py-3 text-sm font-semibold text-black sm:w-56"
-            wire:model.live="categoryId">
+            id="article-category" wire:model.live="categoryId">
             <option value="">{{ __('articles.all_categories') }}</option>
             @foreach ($this->categories as $category)
                 <option value="{{ $category->id }}">{{ $category->name }}</option>

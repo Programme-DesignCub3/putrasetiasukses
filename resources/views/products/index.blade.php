@@ -15,7 +15,7 @@
         <x-site.layout.container class="clamp-[py,10,16]">
             <div class="max-w-3xl">
                 <x-site.section-heading class="text-left!" titleClass="text-brand-red!" subtitleClass="text-black!"
-                    :level="2" :title="__('products.title')" subtitle="{{ __('products.intro') }}" />
+                    :level="1" :title="__('products.title')" subtitle="{{ __('products.intro') }}" />
             </div>
 
             <div class="mt-6">

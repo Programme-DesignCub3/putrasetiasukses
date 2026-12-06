@@ -8,7 +8,25 @@ return [
     'projects_title' => 'Proyek Kami',
     'about_title' => 'Tentang Kami',
     'advantages_title' => 'KEUNGGULAN KAMI',
+    'cta_title' => 'Siap Memulai?',
+    'cta_text' => 'Butuh solusi baja yang andal? Tim kami siap membantu Anda menemukan material yang tepat untuk kebutuhan proyek.',
+    'catalog_title' => 'Katalog Produk',
+    'catalog_subtitle' => 'Jelajahi rangkaian produk baja kami',
+    'catalog_view_all' => 'Lihat Semua Kategori',
+    'product_section_title' => 'Produk Kami',
+    'gallery_title' => 'Galeri Kami',
+    'gallery_subtitle' => 'Lebih dari Baja, Kami Memberikan Kepercayaan',
+    'request_quotation' => 'Minta Penawaran',
+    'explore_products' => 'Lihat Produk',
     'advantages_subtitle' => 'Mengapa Pelanggan Memilih PT Putra Setia Sukses Bersama',
+
+    'advantages' => [
+        ['title' => 'Produk Berkualitas', 'copy' => 'Material baja berkualitas terpercaya'],
+        ['title' => 'Harga Kompetitif', 'copy' => 'Nilai terbaik untuk kebutuhan Anda'],
+        ['title' => 'Stok Siap', 'copy' => 'Ketersediaan produk yang andal'],
+        ['title' => 'Layanan Penjualan', 'copy' => 'Respons cepat dari tim kami'],
+        ['title' => 'Pengiriman Nasional', 'copy' => 'Pengiriman ke seluruh Indonesia'],
+    ],
 
     'benefits' => [
 

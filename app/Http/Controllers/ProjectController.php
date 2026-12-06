@@ -13,7 +13,7 @@ class ProjectController extends Controller
         $metadata->build(
             title: __('seo.projects.title').' - '.__('site.company_name'),
             description: __('seo.projects.description'),
-            image: 'https://placehold.co/1400x320/2b2b2b/ffffff?text=Proyek',
+            image: asset('assets/og-default.jpg'),
         );
 
         $projects = Project::query()

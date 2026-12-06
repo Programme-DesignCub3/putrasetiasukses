@@ -24,8 +24,8 @@
         </div>
 
         @if (count($images) > 1)
-            <x-site.slider-nav class="slider-nav-prev" direction="prev" />
-            <x-site.slider-nav class="slider-nav-next" direction="next" />
+            <x-site.slider-nav class="slider-nav-prev rounded-full bg-white/85 shadow-md" direction="prev" />
+            <x-site.slider-nav class="slider-nav-next rounded-full bg-white/85 shadow-md" direction="next" />
             <div class="gallery-pagination"></div>
         @endif
     </div>

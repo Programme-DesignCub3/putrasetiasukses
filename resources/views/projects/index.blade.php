@@ -16,7 +16,7 @@
         <x-site.layout.container class="clamp-[py,10,16]">
             <div class="max-w-3xl">
                 <x-site.section-heading class="text-left!" titleClass="text-brand-red!" subtitleClass="text-black!"
-                    :level="2" :title="__('projects.title')" :subtitle="__('projects.intro')" />
+                    :level="1" :title="__('projects.title')" :subtitle="__('projects.intro')" />
             </div>
 
             <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" x-data="staggerList">

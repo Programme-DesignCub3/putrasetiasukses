@@ -8,7 +8,25 @@ return [
     'projects_title' => '我们的项目',
     'about_title' => '关于我们',
     'advantages_title' => '我们的优势',
+    'catalog_title' => '产品目录',
+    'catalog_subtitle' => '浏览我们的钢材产品系列',
+    'catalog_view_all' => '查看所有分类',
+    'product_section_title' => '我们的产品',
+    'gallery_title' => '我们的图库',
+    'gallery_subtitle' => '不止于钢材，我们传递信任',
+    'request_quotation' => '索取报价',
+    'explore_products' => '查看产品',
+    'cta_title' => '准备开始了吗？',
+    'cta_text' => '需要可靠的钢材解决方案？我们的团队随时协助您找到适合项目需求的材料。',
     'advantages_subtitle' => '为什么客户选择 PT Putra Setia Sukses Bersama',
+
+    'advantages' => [
+        ['title' => '优质产品', 'copy' => '值得信赖的优质钢材'],
+        ['title' => '价格具竞争力', 'copy' => '为您提供最佳价值'],
+        ['title' => '现货充足', 'copy' => '可靠的产品供应'],
+        ['title' => '销售支持', 'copy' => '团队快速响应'],
+        ['title' => '全国配送', 'copy' => '配送覆盖印度尼西亚各地'],
+    ],
 
     'benefits' => [
 

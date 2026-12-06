@@ -17,6 +17,7 @@
     --font-montserrat: "Montserrat", sans-serif;
 
     --color-brand-red: #a60000;
+    --color-brand-red-light: #ec1b24;
     --color-brand-red-dark: #870000;
     --color-brand-ink: #171717;
     --color-brand-steel: #5f6872;
@@ -109,146 +110,6 @@
         display: none;
     }
 
-    .home-slider {
-        width: 100%;
-        overflow: hidden;
-    }
-
-    .home-swiper-pagination {
-        position: static;
-        display: flex;
-        width: auto;
-        align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-    }
-
-    .home-swiper-pagination .swiper-pagination-bullet {
-        width: 0.75rem;
-        height: 0.75rem;
-        margin: 0;
-        background: #e4e4e7;
-        opacity: 1;
-    }
-
-    .home-swiper-pagination .swiper-pagination-bullet-active {
-        background: var(--color-brand-red);
-    }
-
-    .home-hero-button-prev,
-    .home-hero-button-next {
-        position: absolute;
-        top: 50%;
-        z-index: 10;
-        display: inline-flex;
-        height: 2.25rem;
-        width: 2.25rem;
-        align-items: center;
-        justify-content: center;
-        border: 2px solid #ffffff;
-        border-radius: 0;
-        background: transparent;
-        color: #ffffff;
-        cursor: pointer;
-        transition:
-            background-color 200ms ease,
-            border-color 200ms ease;
-        transform: translateY(-50%);
-    }
-
-    .home-hero-button-prev {
-        left: 4rem;
-    }
-    .home-hero-button-next {
-        right: 4rem;
-    }
-
-    @media (max-width: 639px) {
-        .home-hero-button-prev {
-            left: 0.5rem;
-        }
-        .home-hero-button-next {
-            right: 0.5rem;
-        }
-    }
-
-    @media (min-width: 640px) and (max-width: 1023px) {
-        .home-hero-button-prev {
-            left: 1.5rem;
-        }
-        .home-hero-button-next {
-            right: 1.5rem;
-        }
-    }
-
-    .home-hero-button-prev:hover,
-    .home-hero-button-next:hover {
-        background: rgb(166 0 0 / 0.85);
-        border-color: rgb(166 0 0 / 0.85);
-    }
-
-    .home-hero {
-        width: 100%;
-        height: 80vh;
-        min-height: 240px;
-        max-height: 800px;
-    }
-
-    .home-hero .swiper-slide {
-        height: 100%;
-    }
-
-    .home-hero-slide {
-        width: 100%;
-        height: 100%;
-    }
-
-    .home-hero-pagination {
-        position: absolute;
-        bottom: 1.5rem;
-        left: 0;
-        right: 0;
-        z-index: 10;
-        display: flex;
-        justify-content: center;
-        gap: 0.5rem;
-    }
-
-    .home-hero-pagination .swiper-pagination-bullet {
-        width: 0.75rem;
-        height: 0.75rem;
-        margin: 0;
-        background: rgba(255, 255, 255, 0.6);
-        opacity: 1;
-        transition:
-            background-color 200ms ease,
-            width 200ms ease;
-        border-radius: 9999px;
-        cursor: pointer;
-    }
-
-    .home-hero-pagination .swiper-pagination-bullet-active {
-        background: #ffffff;
-        width: 1.5rem;
-        border-radius: 9999px;
-    }
-
-    .home-partners-pagination .swiper-pagination-bullet {
-        width: 0.5rem;
-        height: 0.5rem;
-        background: #d4d4d8;
-        opacity: 1;
-        transition:
-            background-color 160ms ease,
-            width 160ms ease;
-    }
-
-    .home-partners-pagination .swiper-pagination-bullet-active {
-        background: var(--color-brand-red);
-        width: 1.5rem;
-        border-radius: 9999px;
-    }
-
     .gallery-main {
         position: relative;
         background: #f4f4f5;
@@ -264,8 +125,10 @@
         align-items: center;
         justify-content: center;
         border-radius: 0.5rem;
-        background: var(--color-brand-red);
-        color: #ffffff;
+        /* background: var(--color-brand-red); */
+        /* color: #ffffff; */
+        color: var(--color-brand-red);
+
         transform: translateY(-50%);
         transition:
             background-color 160ms ease,
@@ -281,7 +144,7 @@
     }
 
     .slider-nav-button:hover {
-        background: var(--color-brand-red-dark);
+        /* background: var(--color-brand-red-dark); */
         transform: translateY(-50%) scale(1.04);
     }
 

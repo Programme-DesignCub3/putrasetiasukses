@@ -25,8 +25,6 @@ class ProjectCategoryFactory extends Factory
                 'en' => $this->faker->paragraph(),
                 'zh' => $this->faker->paragraph(),
             ],
-            'image_url' => 'https://placehold.co/640x420/2b2b2b/ffffff?text=Category',
-            'gallery_images' => [],
             'is_active' => true,
         ];
     }

@@ -35,7 +35,6 @@ class HeroSlideSeeder extends Seeder
 
         foreach ($slides as $slide) {
             $heroSlide = HeroSlide::query()->create([
-                'image' => $slide['image'],
                 'label' => $slide['label'],
                 'title' => $slide['title'],
                 'subtitle' => $slide['subtitle'],

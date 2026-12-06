@@ -11,8 +11,6 @@ return new class extends Migration
         Schema::create('partners', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('initial', 10);
-            $table->string('color', 50);
             $table->boolean('is_active')->default(true);
             $table->unsignedInteger('order_column')->nullable()->index();
             $table->timestamps();

@@ -6,27 +6,21 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('products', function (Blueprint $table) {
             $table->id();
-            $table->string('category');
-            $table->string('name');
+            $table->json('category')->nullable();
+            $table->json('name')->nullable();
             $table->string('slug')->unique();
-            $table->text('description');
-            $table->string('main_image_url');
-            $table->json('gallery_images')->nullable();
+            $table->json('description')->nullable();
+            $table->json('content')->nullable();
             $table->boolean('is_published')->default(true);
+            $table->unsignedInteger('order_column')->nullable()->index();
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('products');

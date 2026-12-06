@@ -50,7 +50,6 @@ class ArticleFactory extends Factory
                 ]),
             ],
             'author' => fake()->name(),
-            'image_url' => 'https://placehold.co/'.fake()->randomElement(['640x420', '720x480', '1180x560']).'/'.ltrim(fake()->hexColor(), '#').'/ffffff?text='.str_replace(' ', '+', $category),
             'excerpt' => [
                 'id' => fake()->paragraph(2),
                 'en' => fake()->paragraph(2),

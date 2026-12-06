@@ -10,10 +10,10 @@ return new class extends Migration
     {
         Schema::create('hero_slides', function (Blueprint $table) {
             $table->id();
-            $table->string('image');
-            $table->string('label');
-            $table->string('title');
-            $table->string('subtitle');
+            $table->json('label')->nullable();
+            $table->json('title')->nullable();
+            $table->json('subtitle')->nullable();
+            $table->string('link')->nullable();
             $table->boolean('is_active')->default(true);
             $table->unsignedInteger('order_column')->nullable()->index();
             $table->timestamps();

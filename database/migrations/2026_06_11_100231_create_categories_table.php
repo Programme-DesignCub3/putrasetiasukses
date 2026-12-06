@@ -8,29 +8,17 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('article_categories', function (Blueprint $table) {
-            $table->id();
-            $table->json('name');
-            $table->string('slug')->unique();
-            $table->boolean('is_active')->default(true);
-            $table->timestamps();
-        });
-
-        Schema::create('product_categories', function (Blueprint $table) {
-            $table->id();
-            $table->json('name');
-            $table->string('slug')->unique();
-            $table->boolean('is_active')->default(true);
-            $table->timestamps();
-        });
-
-        Schema::create('project_categories', function (Blueprint $table) {
-            $table->id();
-            $table->json('name');
-            $table->string('slug')->unique();
-            $table->boolean('is_active')->default(true);
-            $table->timestamps();
-        });
+        foreach (['article_categories', 'product_categories', 'project_categories'] as $tableName) {
+            Schema::create($tableName, function (Blueprint $table): void {
+                $table->id();
+                $table->json('name');
+                $table->json('description')->nullable();
+                $table->string('slug')->unique();
+                $table->boolean('is_active')->default(true);
+                $table->unsignedInteger('order_column')->nullable()->index();
+                $table->timestamps();
+            });
+        }
 
         Schema::create('article_article_category', function (Blueprint $table) {
             $table->foreignId('article_id')->constrained()->cascadeOnDelete();
@@ -45,7 +33,6 @@ return new class extends Migration
 
             $table->primary(['product_id', 'product_category_id']);
         });
-
     }
 
     public function down(): void

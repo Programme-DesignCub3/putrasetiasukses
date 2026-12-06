@@ -6,20 +6,16 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('articles', function (Blueprint $table) {
             $table->id();
-            $table->string('category');
-            $table->string('title');
+            $table->json('category')->nullable();
+            $table->json('title')->nullable();
             $table->string('slug')->unique();
             $table->string('author')->default('Admin');
-            $table->string('image_url');
-            $table->text('excerpt');
-            $table->longText('body');
+            $table->json('excerpt')->nullable();
+            $table->json('body')->nullable();
             $table->timestamp('published_at')->nullable();
             $table->boolean('is_featured')->default(false);
             $table->boolean('is_published')->default(true);
@@ -27,9 +23,6 @@ return new class extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('articles');

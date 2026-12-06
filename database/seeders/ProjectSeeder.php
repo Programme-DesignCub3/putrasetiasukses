@@ -121,7 +121,6 @@ class ProjectSeeder extends Seeder
                 'client' => $data['client'],
                 'location' => $data['location'],
                 'content' => $data['content'],
-                'main_image_url' => $data['file'],
                 'completion_date' => $data['completion_date'],
                 'is_published' => true,
             ]);

@@ -10,8 +10,8 @@ return new class extends Migration
     {
         Schema::create('testimonials', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->text('content');
+            $table->json('name');
+            $table->json('content');
             $table->boolean('is_active')->default(true);
             $table->unsignedInteger('order_column')->nullable()->index();
             $table->timestamps();

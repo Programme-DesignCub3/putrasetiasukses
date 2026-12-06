@@ -72,11 +72,6 @@ class ProductFactory extends Factory
                     '<h2>用途</h2><p>适用于建筑施工、轻型制造及其他工业需求。</p><blockquote>请与我们的团队咨询您的材料需求。</blockquote>',
                 ]),
             ],
-            'main_image_url' => 'https://placehold.co/860x620/'.ltrim(fake()->hexColor(), '#').'/ffffff?text='.str_replace(' ', '+', $word),
-            'gallery_images' => array_map(
-                fn () => ['url' => 'https://placehold.co/320x180/'.ltrim(fake()->hexColor(), '#').'/ffffff?text=Product'],
-                range(1, 3),
-            ),
             'is_published' => true,
         ];
     }

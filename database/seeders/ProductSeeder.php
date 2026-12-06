@@ -131,7 +131,6 @@ class ProductSeeder extends Seeder
                     'en' => 'High-quality product for various construction and industrial needs.',
                     'zh' => '适用于各种建筑和工业需求的高质量产品。',
                 ],
-                'main_image_url' => $data['file'],
                 'is_published' => true,
             ];
 
@@ -145,6 +144,13 @@ class ProductSeeder extends Seeder
                     ->addMedia($path)
                     ->preservingOriginal()
                     ->toMediaCollection(Product::MainImageCollection);
+
+                if ($category->getMedia(ProductCategory::ImageCollection)->isEmpty()) {
+                    $category
+                        ->addMedia($path)
+                        ->preservingOriginal()
+                        ->toMediaCollection(ProductCategory::ImageCollection);
+                }
             }
         }
     }

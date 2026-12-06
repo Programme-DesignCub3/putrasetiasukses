@@ -135,7 +135,6 @@ class ArticleSeeder extends Seeder
                 'category' => $data['category'],
                 'title' => $data['title'],
                 'author' => fake()->name(),
-                'image_url' => $data['file'],
                 'excerpt' => $data['excerpt'],
                 'body' => [
                     'id' => fake()->paragraphs(5, true),

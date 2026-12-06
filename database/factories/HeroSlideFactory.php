@@ -17,7 +17,6 @@ class HeroSlideFactory extends Factory
         $subtitle = fake()->randomElement(['Plat Hitam - Plat Putih - Plat Galvanil', 'Pengiriman ke Seluruh Indonesia', 'Standar Mutu Internasional']);
 
         return [
-            'image' => 'https://placehold.co/1800x720/'.fake()->hexColor().'/ffffff?text='.urlencode(fake()->words(3, true)),
             'label' => ['id' => $label, 'en' => $label, 'zh' => $label],
             'title' => ['id' => $title, 'en' => $title, 'zh' => $title],
             'subtitle' => ['id' => $subtitle, 'en' => $subtitle, 'zh' => $subtitle],

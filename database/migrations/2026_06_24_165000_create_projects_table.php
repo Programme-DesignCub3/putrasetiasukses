@@ -6,21 +6,17 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('projects', function (Blueprint $table) {
             $table->id();
-            $table->string('category');
-            $table->string('name');
+            $table->json('category')->nullable();
+            $table->json('name')->nullable();
             $table->string('slug')->unique();
-            $table->text('description');
+            $table->json('description')->nullable();
+            $table->json('content')->nullable();
             $table->string('client')->nullable();
-            $table->string('location');
-            $table->string('main_image_url');
-            $table->json('gallery_images')->nullable();
+            $table->json('location')->nullable();
             $table->date('completion_date')->nullable();
             $table->boolean('is_published')->default(true);
             $table->unsignedInteger('order_column')->nullable()->index();
@@ -28,9 +24,6 @@ return new class extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('projects');

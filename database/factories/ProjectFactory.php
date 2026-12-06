@@ -62,11 +62,6 @@ class ProjectFactory extends Factory
                 'en' => fake()->city().', Indonesia',
                 'zh' => fake()->city().'，印度尼西亚',
             ],
-            'main_image_url' => 'https://placehold.co/860x620/'.ltrim(fake()->hexColor(), '#').'/ffffff?text='.str_replace(' ', '+', $word),
-            'gallery_images' => array_map(
-                fn () => ['url' => 'https://placehold.co/320x180/'.ltrim(fake()->hexColor(), '#').'/ffffff?text=Project'],
-                range(1, 3),
-            ),
             'content' => [
                 'id' => fake()->randomElement([
                     '<h2>Latar Belakang Proyek</h2><p>Proyek ini merupakan bagian dari komitmen kami untuk memberikan solusi konstruksi terbaik. Dengan pengalaman lebih dari 15 tahun, tim kami siap menghadapi tantangan teknis apapun.</p><h3>Proses Pelaksanaan</h3><p>Pelaksanaan proyek dimulai dengan persiapan lahan dan mobilisasi alat berat. Seluruh tahapan dikerjakan sesuai standar operasional prosedur yang ketat.</p><ul><li>Survei dan perencanaan lokasi</li><li>Pengadaan material berkualitas</li><li>Konstruksi dan perakitan</li><li>Pengujian kualitas dan commissioning</li></ul><h3>Hasil Akhir</h3><p>Proyek selesai tepat waktu dengan kualitas terbaik. Klien menyatakan kepuasan atas hasil kerja kami.</p>',

@@ -8,8 +8,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\EloquentSortable\Sortable;
 use Spatie\EloquentSortable\SortableTrait;
+use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Spatie\Translatable\HasTranslations;
 
 class HeroSlide extends Model implements HasMedia, Sortable
@@ -45,7 +47,6 @@ class HeroSlide extends Model implements HasMedia, Sortable
      * @var list<string>
      */
     protected $fillable = [
-        'image',
         'label',
         'title',
         'subtitle',
@@ -71,8 +72,19 @@ class HeroSlide extends Model implements HasMedia, Sortable
             ->useDisk('public');
     }
 
-    public function getImageAttribute(?string $value): string
+    public function registerMediaConversions(?Media $media = null): void
     {
-        return $this->getLocaleImageUrl(self::ImageCollection, $value);
+        $this->addMediaConversion('web')
+            ->fit(Fit::Max, 1920, 1080)
+            ->format('webp')
+            ->quality(82)
+            ->optimize()
+            ->nonQueued()
+            ->performOnCollections(self::ImageCollection);
+    }
+
+    public function getImageAttribute(): string
+    {
+        return $this->getLocaleImageUrl(self::ImageCollection, 'web');
     }
 }

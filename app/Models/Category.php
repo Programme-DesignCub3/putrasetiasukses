@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\EloquentSortable\Sortable;
 use Spatie\EloquentSortable\SortableTrait;
+use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
@@ -49,8 +50,6 @@ abstract class Category extends Model implements HasMedia, Sortable
         'name',
         'description',
         'slug',
-        'image_url',
-        'gallery_images',
         'is_active',
         'order_column',
     ];
@@ -61,7 +60,6 @@ abstract class Category extends Model implements HasMedia, Sortable
     protected function casts(): array
     {
         return [
-            'gallery_images' => 'array',
             'is_active' => 'boolean',
             'order_column' => 'integer',
         ];
@@ -83,33 +81,53 @@ abstract class Category extends Model implements HasMedia, Sortable
     public function registerMediaCollections(): void
     {
         $this->addMediaCollection(self::ImageCollection)
-            ->useDisk('public');
+            ->useDisk('public')
+            ->singleFile();
 
         $this->addMediaCollection(self::GalleryCollection)
             ->useDisk('public');
     }
 
-    public function getImageUrlAttribute(?string $value): string
+    public function registerMediaConversions(?Media $media = null): void
     {
-        return $this->getFirstMediaUrl(self::ImageCollection) ?: (string) $value;
+        $this->addMediaConversion('thumb')
+            ->fit(Fit::Crop, 400, 400)
+            ->format('webp')
+            ->quality(82)
+            ->optimize()
+            ->nonQueued()
+            ->performOnCollections(self::ImageCollection, self::GalleryCollection);
+
+        $this->addMediaConversion('web')
+            ->fit(Fit::Max, 1200, 1200)
+            ->format('webp')
+            ->quality(82)
+            ->optimize()
+            ->nonQueued()
+            ->performOnCollections(self::ImageCollection, self::GalleryCollection);
+    }
+
+    public function getImageUrlAttribute(): string
+    {
+        return $this->getFirstMediaUrl(self::ImageCollection, 'thumb')
+            ?: $this->getFirstMediaUrl(self::ImageCollection, 'web')
+            ?: $this->getFirstMediaUrl(self::ImageCollection)
+            ?: asset('assets/placeholder-image.svg');
     }
 
     /**
      * @return array<int, array<string, string>>
      */
-    public function getGalleryImagesAttribute(?string $value): array
+    public function getGalleryImagesAttribute(): array
     {
-        if ($this->hasMedia(self::GalleryCollection)) {
-            return $this->getMedia(self::GalleryCollection)
-                ->map(fn (Media $media): array => [
-                    'url' => $media->getUrl(),
-                    'alt' => $media->name,
-                ])
-                ->values()
-                ->all();
-        }
-
-        return json_decode((string) $value, true) ?: [];
+        return $this->getMedia(self::GalleryCollection)
+            ->map(fn (Media $media): array => [
+                'url' => $media->getUrl('web') ?: $media->getUrl(),
+                'thumb' => $media->getUrl('thumb') ?: $media->getUrl(),
+                'alt' => $media->name,
+            ])
+            ->values()
+            ->all();
     }
 
     /**

@@ -7,8 +7,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Spatie\EloquentSortable\Sortable;
 use Spatie\EloquentSortable\SortableTrait;
+use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 class Partner extends Model implements HasMedia, Sortable
 {
@@ -51,11 +53,25 @@ class Partner extends Model implements HasMedia, Sortable
     public function registerMediaCollections(): void
     {
         $this->addMediaCollection(self::LogoCollection)
-            ->useDisk('public');
+            ->useDisk('public')
+            ->singleFile();
+    }
+
+    public function registerMediaConversions(?Media $media = null): void
+    {
+        $this->addMediaConversion('web')
+            ->fit(Fit::Max, 400, 400)
+            ->format('webp')
+            ->quality(82)
+            ->optimize()
+            ->nonQueued()
+            ->performOnCollections(self::LogoCollection);
     }
 
     public function getLogoAttribute(): string
     {
-        return $this->getFirstMediaUrl(self::LogoCollection);
+        return $this->getFirstMediaUrl(self::LogoCollection, 'web')
+            ?: $this->getFirstMediaUrl(self::LogoCollection)
+            ?: asset('assets/placeholder-image.svg');
     }
 }

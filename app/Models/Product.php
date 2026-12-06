@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Spatie\EloquentSortable\Sortable;
 use Spatie\EloquentSortable\SortableTrait;
+use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
@@ -62,8 +63,6 @@ class Product extends Model implements HasMedia, HasRichContent, Sortable
         'slug',
         'description',
         'content',
-        'main_image_url',
-        'gallery_images',
         'is_published',
         'order_column',
     ];
@@ -74,7 +73,6 @@ class Product extends Model implements HasMedia, HasRichContent, Sortable
     protected function casts(): array
     {
         return [
-            'gallery_images' => 'array',
             'is_published' => 'boolean',
             'order_column' => 'integer',
         ];
@@ -122,7 +120,8 @@ class Product extends Model implements HasMedia, HasRichContent, Sortable
     public function registerMediaCollections(): void
     {
         $this->addMediaCollection(self::MainImageCollection)
-            ->useDisk('public');
+            ->useDisk('public')
+            ->singleFile();
 
         $this->addMediaCollection(self::GalleryCollection)
             ->useDisk('public');
@@ -131,26 +130,52 @@ class Product extends Model implements HasMedia, HasRichContent, Sortable
             ->useDisk('public');
     }
 
-    public function getMainImageUrlAttribute(?string $value): string
+    public function registerMediaConversions(?Media $media = null): void
     {
-        return $this->getFirstMediaUrl(self::MainImageCollection) ?: (string) $value;
+        $this->addMediaConversion('thumb')
+            ->fit(Fit::Crop, 600, 450)
+            ->format('webp')
+            ->quality(82)
+            ->optimize()
+            ->nonQueued()
+            ->performOnCollections(self::MainImageCollection, self::GalleryCollection);
+
+        $this->addMediaConversion('web')
+            ->fit(Fit::Max, 1600, 1600)
+            ->format('webp')
+            ->quality(82)
+            ->optimize()
+            ->nonQueued()
+            ->performOnCollections(self::MainImageCollection, self::GalleryCollection);
+    }
+
+    public function getMainImageUrlAttribute(): string
+    {
+        return $this->getFirstMediaUrl(self::MainImageCollection, 'web')
+            ?: $this->getFirstMediaUrl(self::MainImageCollection)
+            ?: asset('assets/placeholder-image.svg');
+    }
+
+    public function getMainThumbUrlAttribute(): string
+    {
+        return $this->getFirstMediaUrl(self::MainImageCollection, 'thumb')
+            ?: $this->getFirstMediaUrl(self::MainImageCollection, 'web')
+            ?: $this->getFirstMediaUrl(self::MainImageCollection)
+            ?: asset('assets/placeholder-image.svg');
     }
 
     /**
      * @return array<int, array<string, string>>
      */
-    public function getGalleryImagesAttribute(?string $value): array
+    public function getGalleryImagesAttribute(): array
     {
-        if ($this->hasMedia(self::GalleryCollection)) {
-            return $this->getMedia(self::GalleryCollection)
-                ->map(fn (Media $media): array => [
-                    'url' => $media->getUrl(),
-                    'alt' => $media->name,
-                ])
-                ->values()
-                ->all();
-        }
-
-        return json_decode((string) $value, true) ?: [];
+        return $this->getMedia(self::GalleryCollection)
+            ->map(fn (Media $media): array => [
+                'url' => $media->getUrl('web') ?: $media->getUrl(),
+                'thumb' => $media->getUrl('thumb') ?: $media->getUrl(),
+                'alt' => $media->name,
+            ])
+            ->values()
+            ->all();
     }
 }

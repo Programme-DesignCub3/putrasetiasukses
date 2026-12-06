@@ -9,8 +9,10 @@ use Filament\Forms\Components\RichEditor\Models\Contracts\HasRichContent;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Spatie\Image\Enums\Fit;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
 use Spatie\Translatable\HasTranslations;
@@ -47,7 +49,6 @@ class Article extends Model implements HasMedia, HasRichContent
         'title',
         'slug',
         'author',
-        'image_url',
         'excerpt',
         'body',
         'published_at',
@@ -70,10 +71,30 @@ class Article extends Model implements HasMedia, HasRichContent
     public function registerMediaCollections(): void
     {
         $this->addMediaCollection(self::ImageCollection)
-            ->useDisk('public');
+            ->useDisk('public')
+            ->singleFile();
 
         $this->addMediaCollection(self::BodyAttachmentCollection)
             ->useDisk('public');
+    }
+
+    public function registerMediaConversions(?Media $media = null): void
+    {
+        $this->addMediaConversion('thumb')
+            ->fit(Fit::Crop, 900, 560)
+            ->format('webp')
+            ->quality(82)
+            ->optimize()
+            ->nonQueued()
+            ->performOnCollections(self::ImageCollection);
+
+        $this->addMediaConversion('web')
+            ->fit(Fit::Max, 1600, 1600)
+            ->format('webp')
+            ->quality(82)
+            ->optimize()
+            ->nonQueued()
+            ->performOnCollections(self::ImageCollection);
     }
 
     protected function setUpRichContent(): void
@@ -115,8 +136,18 @@ class Article extends Model implements HasMedia, HasRichContent
         return (string) $this->category;
     }
 
-    public function getImageUrlAttribute(?string $value): string
+    public function getImageUrlAttribute(): string
     {
-        return $this->getFirstMediaUrl(self::ImageCollection) ?: (string) $value;
+        return $this->getFirstMediaUrl(self::ImageCollection, 'web')
+            ?: $this->getFirstMediaUrl(self::ImageCollection)
+            ?: asset('assets/placeholder-image.svg');
+    }
+
+    public function getImageThumbUrlAttribute(): string
+    {
+        return $this->getFirstMediaUrl(self::ImageCollection, 'thumb')
+            ?: $this->getFirstMediaUrl(self::ImageCollection, 'web')
+            ?: $this->getFirstMediaUrl(self::ImageCollection)
+            ?: asset('assets/placeholder-image.svg');
     }
 }

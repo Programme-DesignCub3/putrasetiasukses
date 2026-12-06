@@ -6,9 +6,10 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 trait WithLocaleImages
 {
-    public function getLocaleImageUrl(string $collectionName, ?string $defaultUrl = null): string
+    public function getLocaleImageUrl(string $collectionName, string $conversion = '', string $fallback = ''): string
     {
         $locale = app()->getLocale();
+        $fallback = $fallback !== '' ? $fallback : asset('assets/placeholder-image.svg');
 
         $media = $this->getMedia($collectionName);
 
@@ -16,10 +17,16 @@ trait WithLocaleImages
             ?? $media->first(fn (Media $media): bool => $media->getCustomProperty('locale') === 'id')
             ?? $media->first();
 
-        return $localeMedia?->getUrl() ?? (string) $defaultUrl;
+        if (! $localeMedia) {
+            return $fallback;
+        }
+
+        $url = $conversion !== '' ? $localeMedia->getUrl($conversion) : $localeMedia->getUrl();
+
+        return $url ?: $localeMedia->getUrl() ?: $fallback;
     }
 
-    public function getLocaleGalleryImages(string $collectionName): array
+    public function getLocaleGalleryImages(string $collectionName, string $conversion = ''): array
     {
         $locale = app()->getLocale();
         $media = $this->getMedia($collectionName);
@@ -40,7 +47,8 @@ trait WithLocaleImages
 
         return $localeMedia
             ->map(fn (Media $media): array => [
-                'url' => $media->getUrl(),
+                'url' => ($conversion !== '' ? $media->getUrl($conversion) : $media->getUrl()) ?: $media->getUrl(),
+                'thumb' => $media->getUrl('thumb') ?: $media->getUrl(),
                 'alt' => $media->name,
             ])
             ->values()

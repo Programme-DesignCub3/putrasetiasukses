@@ -59,20 +59,20 @@
                 firstImageTransitionName="product-image-{{ $product->id }}" />
             <x-site.gallery-lightbox />
 
-            <section class="flex flex-col">
-                <p class="text-brand-red-dark text-2xl font-black">{{ $product->category_names }}</p>
-                <h1 class="mt-3 text-5xl font-black leading-none text-black sm:text-6xl">{{ $product->name }}</h1>
+            <section class="flex flex-col rounded-2xl bg-white p-5 shadow-md ring-1 ring-black/5 sm:p-8">
+                <p class="text-brand-red-dark clamp-[text,sm,xl] font-black">{{ $product->category_names }}</p>
+                <h1 class="clamp-[text,2rem,3.75rem] mt-3 font-black leading-none text-black">{{ $product->name }}</h1>
 
-                <div class="mt-12">
+                <div class="clamp-[mt,8,12]">
                     <h2 class="section-title">{{ __('products.description') }}</h2>
-                    <div class="prose prose-lg prose-zinc mt-6 max-w-none">
+                    <div class="prose prose-zinc sm:prose-lg mt-6 max-w-none">
                         {!! $product->renderRichContent('description') !!}
                     </div>
                 </div>
 
-                <a class="bg-brand-red hover:bg-brand-red-dark mt-10 inline-flex w-full max-w-[1556px] max-w-xl items-center justify-center gap-4 rounded-full px-8 py-5 text-2xl font-black uppercase text-white transition"
+                <a class="bg-brand-red hover:bg-brand-red-dark clamp-[mt,8,10] inline-flex w-full max-w-xl items-center justify-center gap-3 rounded-full clamp-[px,6,8] clamp-[py,3.5,5] clamp-[text,base,xl] font-black uppercase text-white shadow-sm transition"
                     href="{{ route('contact') }}">
-                    <x-lucide-phone class="h-8 w-8" />
+                    <x-lucide-phone class="size-5 sm:size-6" />
                     {{ __('products.order') }}
                 </a>
             </section>

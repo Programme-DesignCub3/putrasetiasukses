@@ -8,16 +8,16 @@
     'subtitleClass' => '',
 ])
 
-<div x-data="scrollReveal" {{ $attributes->class('text-center mb-4 text-white')->class($class) }}>
+<div x-data="scrollReveal" {{ $attributes->class('text-center clamp-[mb,4,6] text-white')->class($class) }}>
     <h{{ $level }} @class([
-        'clamp-[text,2xl,4xl] font-black' => !$prominent,
-        'clamp-[text,4xl,6xl] font-black' => $prominent,
+        'clamp-[text,2xl,4xl] font-black leading-tight' => !$prominent,
+        'clamp-[text,3xl,6xl] font-black leading-tight' => $prominent,
         $titleClass,
     ])>
         {!! $title !!}
         </h{{ $level }}>
 
         @if ($subtitle)
-            <div @class([$subtitleClass])>{!! $subtitle !!}</div>
+            <div @class(['clamp-[text,sm,base] mt-2 leading-relaxed', $subtitleClass])>{!! $subtitle !!}</div>
         @endif
 </div>

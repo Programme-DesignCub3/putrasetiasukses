@@ -1,6 +1,6 @@
-<x-site.layout.container class="from-brand-red clamp-[pt,6,12] bg-linear-[135deg] max-w-none to-white" as="footer">
+<x-site.layout.container class="from-brand-red clamp-[pt,8,14] bg-linear-[135deg] max-w-none to-white" as="footer">
     <x-site.layout.container
-        class="rounded-t-4xl clamp-[p,6,12] clamp-[gap,10,20] relative mx-auto grid grid-cols-1 bg-white lg:grid-cols-2"
+        class="rounded-t-4xl clamp-[p,6,12] clamp-[gap,8,16] relative mx-auto grid grid-cols-1 bg-white shadow-2xl ring-1 ring-black/5 lg:grid-cols-2"
         as="div">
 
         <div class="flex flex-col gap-6">

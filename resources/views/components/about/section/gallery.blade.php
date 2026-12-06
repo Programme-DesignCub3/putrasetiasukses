@@ -9,7 +9,7 @@
     $slides = $aboutGallery->chunk(8)->values();
 @endphp
 
-<div class="clamp-[px,10,16] clamp-[py,3,6] shadow-top clamp-[gap,6,12] grid grid-cols-1 rounded-2xl md:grid-cols-[1fr_35%] md:content-center md:items-center"
+<div class="clamp-[gap,6,10] grid grid-cols-1 md:grid-cols-[1fr_35%] md:content-center md:items-center"
     x-data="aboutGallery({ images: {{ $aboutGalleryJson }} })">
 
 

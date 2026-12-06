@@ -83,5 +83,5 @@
                 </div>
             </div>
         @endif
-        </x-site.layout.container->
+    </x-site.layout.container>
 </x-layouts.app>

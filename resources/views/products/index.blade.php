@@ -12,13 +12,15 @@
 <x-layouts.app active-section="products">
     <main>
 
-        <x-site.layout.container class="clamp-[py,48px,72px]">
+        <x-site.layout.container class="clamp-[py,10,16]">
             <div class="max-w-3xl">
                 <x-site.section-heading class="text-left!" titleClass="text-brand-red!" subtitleClass="text-black!"
                     :level="2" :title="__('products.title')" subtitle="{{ __('products.intro') }}" />
             </div>
 
-            <livewire:product-list />
+            <div class="mt-6 rounded-2xl bg-white clamp-[p,4,8] shadow-lg ring-1 ring-black/5">
+                <livewire:product-list />
+            </div>
         </x-site.layout.container>
 
         <x-site.layout.container class="clamp-[pb,56px,72px]">

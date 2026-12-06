@@ -32,41 +32,42 @@
         </x-site.layout.container>
 
         {{-- * Product catalog section --}}
-        <x-site.layout.container class="my-8 text-center">
-            <div class="flex items-start justify-between">
-                <x-site.section-heading class="text-brand-red! text-left!" subtitleClass="text-black pt-2"
-                    title="product catalog" subtitle="Browse our range of steel products" />
+        <x-site.layout.container class="clamp-[my,8,12]">
+            <div class="rounded-2xl bg-white clamp-[p,4,8] shadow-lg ring-1 ring-black/5">
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                    <x-site.section-heading class="text-brand-red! mb-0! text-left!" subtitleClass="text-zinc-600 pt-2"
+                        title="product catalog" subtitle="Browse our range of steel products" />
 
-                <a class="lg:hidden" href="{{ route('products.index') }}">View All Categories &gt;</a>
+                    <a class="text-brand-red text-sm font-semibold hover:underline lg:hidden" href="{{ route('products.index') }}">View All Categories &gt;</a>
+                </div>
 
-            </div>
-
-            <div class="grid grid-cols-2 grid-rows-2 gap-4 sm:grid-cols-3 lg:grid-cols-6" x-data="staggerList"
-                data-stagger-from="center" data-stagger-step="0.045">
-                @foreach ($productCategories as $category)
-                    <a @class([
-                        'group flex items-center gap-2 rounded-2xl border border-black/35 p-4 pr-3 transition duration-300 hover:-translate-y-0.5 hover:border-brand-red hover:shadow-sm motion-reduce:transform-none',
-                        'max-lg:hidden' => $loop->index > 5 || $loop->index > 12,
-                    ]) href="{{ route('products.index', ['category' => $category->slug]) }}">
-                        <div
-                            class="grid size-12 shrink-0 grid-cols-1 grid-rows-1 content-center items-center justify-items-center overflow-hidden rounded-full bg-zinc-200">
-                            @if ($category->image_url)
-                                <img class="size-full object-cover transition duration-500 group-hover:scale-110"
-                                    src="{{ $category->image_url }}" alt="{{ $category->name }}" loading="lazy" decoding="async"
-                                    onerror="this.onerror=null;this.src='{{ asset('assets/placeholder-image.svg') }}';this.classList.remove('object-cover');this.classList.add('object-contain','p-2');">
-                            @else
-                                <img class="size-full object-contain p-2 opacity-70 grayscale" src="{{ asset('assets/placeholder-image.svg') }}"
-                                    alt="{{ $category->name }}" loading="lazy" decoding="async">
-                            @endif
-                        </div>
-                        <div class="text-left text-sm">
-                            <p class="font-semibold">{{ $category->name }}</p>
-                            @if (app()->getLocale() !== 'en')
-                                <p>{{ $category->getTranslation('name', 'en') }}</p>
-                            @endif
-                        </div>
-                    </a>
-                @endforeach
+                <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6" x-data="staggerList"
+                    data-stagger-from="center" data-stagger-step="0.045">
+                    @foreach ($productCategories as $category)
+                        <a @class([
+                            'group flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white p-3 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-brand-red/40 hover:shadow-md motion-reduce:transform-none sm:p-4',
+                            'max-lg:hidden' => $loop->index > 5 || $loop->index > 12,
+                        ]) href="{{ route('products.index', ['category' => $category->slug]) }}">
+                            <div
+                                class="grid size-11 shrink-0 grid-cols-1 grid-rows-1 content-center items-center justify-items-center overflow-hidden rounded-full bg-zinc-100 ring-1 ring-black/5 sm:size-12">
+                                @if ($category->image_url)
+                                    <img class="size-full object-cover transition duration-500 group-hover:scale-110"
+                                        src="{{ $category->image_url }}" alt="{{ $category->name }}" loading="lazy" decoding="async"
+                                        onerror="this.onerror=null;this.src='{{ asset('assets/placeholder-image.svg') }}';this.classList.remove('object-cover');this.classList.add('object-contain','p-2');">
+                                @else
+                                    <img class="size-full object-contain p-2 opacity-70 grayscale" src="{{ asset('assets/placeholder-image.svg') }}"
+                                        alt="{{ $category->name }}" loading="lazy" decoding="async">
+                                @endif
+                            </div>
+                            <div class="min-w-0 text-left">
+                                <p class="text-sm font-semibold leading-snug text-zinc-900">{{ $category->name }}</p>
+                                @if (app()->getLocale() !== 'en')
+                                    <p class="mt-0.5 text-xs text-zinc-500">{{ $category->getTranslation('name', 'en') }}</p>
+                                @endif
+                            </div>
+                        </a>
+                    @endforeach
+                </div>
             </div>
         </x-site.layout.container>
 
@@ -76,39 +77,38 @@
             <livewire:product-list :compact="true" />
         </x-site.layout.container>
 
-        <x-site.layout.container>
-            <x-about.section.gallery :data="$aboutPage['gallery_images'] ?? []" />
+        <x-site.layout.container class="clamp-[my,8,12]">
+            <div class="rounded-2xl bg-white clamp-[p,4,8] shadow-lg ring-1 ring-black/5">
+                <x-about.section.gallery :data="$aboutPage['gallery_images'] ?? []" />
+            </div>
         </x-site.layout.container>
 
 
         {{-- * Advantage --}}
-        <section class="bg-brand-red my-12 py-8">
-            <x-site.section-heading :title="__('home.advantages_title')" :subtitle="__('home.advantages_subtitle')" />
+        <section class="bg-brand-red clamp-[my,8,14] clamp-[py,10,16] shadow-xl ring-1 ring-black/5">
+            <x-site.layout.container>
+                <x-site.section-heading :title="__('home.advantages_title')" :subtitle="__('home.advantages_subtitle')" />
 
-            <div class="my-4 flex flex-col gap-4 pt-8 md:grid md:grid-cols-2">
-                @foreach ($advantages as $advantage)
-                    <div class="flex items-center gap-4 rounded-xl bg-white p-5 py-4">
+                <div class="clamp-[mt,6,10] grid gap-4 md:grid-cols-2">
+                    @foreach ($advantages as $advantage)
+                        <div class="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-md ring-1 ring-black/5 sm:p-5">
+                            <div class="bg-brand-red shrink-0 rounded-xl p-2.5 text-white shadow-sm">
+                                <x-dynamic-component class="size-5 sm:size-6" component="lucide-{{ $advantage['icon'] }}" />
+                            </div>
 
-                        <div class="bg-brand-red rounded-lg p-2 text-white">
-                            <x-dynamic-component class="size-6" component="lucide-{{ $advantage['icon'] }}" />
+                            <h3 class="clamp-[text,sm,base] font-semibold leading-snug text-zinc-800">{{ $advantage['copy'] }}</h3>
                         </div>
-
-                        <div class="">
-                            <h3 class="clamp-[text,xs,base]">{{ $advantage['copy'] }}</h3>
-                            {{-- <p>{{ $advantage['copy'] }}</p> --}}
-                        </div>
-                    </div>
-                @endforeach
-
-            </div>
+                    @endforeach
+                </div>
+            </x-site.layout.container>
         </section>
 
         @if ($partners->isNotEmpty())
-            <x-site.layout.container class="clamp-[px,7,14]! my-12 flex flex-col gap-4">
+            <x-site.layout.container class="clamp-[px,4,14]! clamp-[my,8,14] flex flex-col gap-4">
                 <x-site.section-heading title="{{ __('home.partners_title') }}" titleClass="uppercase text-brand-red" />
 
-                <div class="rounded-2xl bg-white p-8 shadow-top-center sm:p-14">
-                    <div class="flex flex-wrap items-center justify-center gap-x-16 gap-y-8 max-sm:flex-col">
+                <div class="rounded-2xl bg-white clamp-[p,5,14] shadow-lg ring-1 ring-black/5">
+                    <div class="flex flex-wrap items-center justify-center clamp-[gap-x,8,16] clamp-[gap-y,6,8] max-sm:flex-col">
                         @foreach ($partners as $partner)
                             <img class="h-8 w-auto max-w-36 object-contain transition duration-300 ease-out hover:-translate-y-1 hover:scale-110 motion-reduce:transform-none sm:h-10"
                                 src="{{ $partner->logo }}" alt="{{ $partner->name }}" loading="lazy" decoding="async"
@@ -120,14 +120,14 @@
         @endif
 
         @if ($projects->isNotEmpty())
-            <x-site.layout.container class="my-12">
-                <div data-home-projects>
-                    <x-site.section-heading title="{{ __('home.projects_title') }}" />
+            <x-site.layout.container class="clamp-[my,10,16]">
+                <div class="rounded-2xl bg-white clamp-[p,4,8] shadow-lg ring-1 ring-black/5" data-home-projects>
+                    <x-site.section-heading title="{{ __('home.projects_title') }}" titleClass="text-brand-red!" />
 
                     <div class="relative mt-4">
                         <x-site.slider-nav class="slider-nav-prev clamp-[left,2,-12,@md]" direction="prev" />
 
-                        <div class="home-projects-swiper swiper min-w-0 flex-1 overflow-hidden">
+                        <div class="home-projects-swiper swiper min-w-0 flex-1 overflow-hidden pb-2">
                             <div class="swiper-wrapper">
                                 @foreach ($projects as $project)
                                     <div class="swiper-slide !flex !h-auto">

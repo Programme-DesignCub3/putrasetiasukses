@@ -2,23 +2,31 @@
     <main>
         {{-- * Header --}}
         <x-site.layout.container
-            class="h-137.5 clamp-[py,5,7] max-w-368! rounded-4xl grid grid-cols-1 grid-rows-1 items-center bg-black/50 bg-[url(/public/assets/home/sector-2.png)] bg-cover bg-center text-white bg-blend-multiply backdrop-brightness-50">
-            <div class="p-8">
-                <h1 class="clamp-[text,xl,6xl] font-bold">Trusted Steel
-                    <br>Solution Since <span class="text-brand-red">1993</span>
-                </h1>
-                <p class="clamp-[text,base,xl] font-semibold">Your Trusted Partner for Quality Steel Materials</p>
-                <div class="clamp-[text,lg,4xl] mt-2 flex flex-wrap items-center gap-4 font-semibold">
-                    <a class="bg-brand-red inline-flex w-min max-w-3xl shrink grow-0 items-center justify-between gap-1 gap-x-4 rounded-3xl p-4 pr-6"
-                        href="{{ route('contact') }}">
-                        <span class="leading- basis-2/3">Request Quotation</span>
-                        <span class="ml-20">&gt;</span>
-                    </a>
+            class="max-w-368! clamp-[mt,2,4] clamp-[px,3,8]">
+            <div
+                class="clamp-[min-h,22rem,34rem] clamp-[rounded,1.5rem,2rem] grid items-end overflow-hidden bg-black/55 bg-[url(/public/assets/home/sector-2.png)] bg-cover bg-center text-white bg-blend-multiply">
+                <div class="clamp-[p,5,10] max-w-4xl">
+                    <p class="clamp-[text,0.65rem,sm] mb-3 font-semibold uppercase tracking-[0.2em] text-white/80">PT Putra Setia Sukses Bersama</p>
+                    <h1 class="clamp-[text,2rem,5xl] max-w-3xl font-black leading-[0.98]">
+                        Trusted Steel
+                        <br>Solution Since <span class="text-brand-red">1993</span>
+                    </h1>
+                    <p class="clamp-[text,sm,xl] mt-4 max-w-2xl font-medium leading-relaxed text-white/90">
+                        Your Trusted Partner for Quality Steel Materials
+                    </p>
 
-                    <a class="border-6 inline-block h-fit rounded-3xl border-white px-6 py-4"
-                        href="{{ route('contact') }}">
-                        Explore Product
-                    </a>
+                    <div class="clamp-[mt,5,8] flex flex-col gap-3 sm:flex-row sm:items-center">
+                        <a class="bg-brand-red hover:bg-brand-red-dark inline-flex items-center justify-center gap-3 rounded-2xl clamp-[px,5,7] clamp-[py,3,4] clamp-[text,sm,lg] font-bold transition"
+                            href="{{ route('contact') }}">
+                            <span>Request Quotation</span>
+                            <x-lucide-arrow-right class="size-5 shrink-0" />
+                        </a>
+
+                        <a class="inline-flex items-center justify-center rounded-2xl border-2 border-white/90 clamp-[px,5,7] clamp-[py,3,4] clamp-[text,sm,lg] font-semibold text-white transition hover:bg-white hover:text-black"
+                            href="{{ route('products.index') }}">
+                            Explore Product
+                        </a>
+                    </div>
                 </div>
             </div>
         </x-site.layout.container>

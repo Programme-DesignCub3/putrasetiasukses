@@ -99,12 +99,12 @@
             <x-site.layout.container class="clamp-[px,7,14]! my-12 flex flex-col gap-4">
                 <x-site.section-heading title="{{ __('home.partners_title') }}" titleClass="uppercase text-brand-red" />
 
-                <div class="rounded-2xl bg-white p-8 shadow-top-center sm:p-10">
-                    <div class="flex flex-wrap items-center justify-center gap-x-12 gap-y-8 sm:gap-x-16" x-data="staggerList"
-                        data-stagger-from="center" data-stagger-step="0.04">
+                <div class="rounded-2xl bg-white p-6 shadow-top-center sm:p-10">
+                    <div class="grid grid-cols-2 place-items-center gap-x-8 gap-y-8 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6"
+                        x-data="staggerList" data-stagger-from="center" data-stagger-step="0.03">
                         @foreach ($partners as $partner)
-                            <div class="group flex items-center justify-center">
-                                <img class="h-10 w-auto max-w-36 object-contain transition duration-300 ease-out group-hover:-translate-y-1 group-hover:scale-110 motion-reduce:transform-none sm:h-12 sm:max-w-44"
+                            <div class="group flex w-full items-center justify-center">
+                                <img class="h-9 w-auto max-w-32 object-contain transition duration-300 ease-out group-hover:-translate-y-1 group-hover:scale-110 motion-reduce:transform-none sm:h-11 sm:max-w-36"
                                     src="{{ $partner->logo }}" alt="{{ $partner->name }}" loading="lazy" decoding="async"
                                     onerror="this.onerror=null;this.src='{{ asset('assets/placeholder-image.svg') }}';this.classList.add('opacity-60','grayscale');">
                             </div>

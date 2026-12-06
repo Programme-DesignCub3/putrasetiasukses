@@ -10,18 +10,16 @@
                 style="view-transition-name: product-image-{{ $product->id }}">
         </div>
 
-        <div class="mt-1 p-4 px-6">
-            <div class="">
-                <h2 class="text-base font-black leading-tight text-black sm:mt-2 sm:text-xl lg:text-2xl">
-                    {{ $product->name }}</h2>
-                <p class="clamp-[text,xs,sm,@sm] line-clamp-1 flex-1 font-medium leading-relaxed text-zinc-600">
-                    {{ strip_tags($product->description) }}
-                </p>
-            </div>
+        <div class="flex flex-1 flex-col p-4 sm:p-5">
+            <h2 class="line-clamp-2 text-sm font-black leading-snug text-black sm:text-base lg:text-lg">
+                {{ $product->name }}
+            </h2>
+            <p class="mt-2 line-clamp-2 min-h-[2.5rem] text-xs font-medium leading-relaxed text-zinc-600 sm:text-sm">
+                {{ \Illuminate\Support\Str::limit(strip_tags($product->description ?? ''), 90) }}
+            </p>
 
-
-            <p class="clamp-[text,xs,sm,@sm] mt-6 font-black uppercase text-zinc-600">
-                Category: {{ $product->category_names }}
+            <p class="mt-auto pt-4 text-[11px] font-black uppercase tracking-wide text-zinc-500 sm:text-xs">
+                {{ $product->category_names }}
             </p>
         </div>
     </a>

@@ -71,6 +71,12 @@
     </div>
 </header>
 
+<div class="hidden bg-white xl:block">
+    <x-site.layout.container class="max-w-384! mx-auto px-4 pb-3">
+        <x-site.header.nav />
+    </x-site.layout.container>
+</div>
+
 <div class="bg-white">
     <x-site.layout.container class="max-w-384! mx-auto px-4 pb-3">
         <x-site.header.nav />

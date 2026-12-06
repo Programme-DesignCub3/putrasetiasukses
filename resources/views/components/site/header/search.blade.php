@@ -6,16 +6,16 @@
 @endphp
 
 <search {{ $attributes->merge(['class' => 'block w-full']) }}>
-    <form class="flex min-w-0 items-center overflow-hidden rounded-xl border border-zinc-200 bg-white" action="{{ route('search') }}" method="GET">
+    <form class="flex min-w-0 items-center overflow-hidden rounded-md border" action="{{ route('search') }}" method="GET">
         <label class="sr-only" for="{{ $id }}-query">{{ __('search.title') }}</label>
         <input
-            class="clamp-[px,2.5,3] clamp-[py,2,2.5] min-w-0 flex-1 text-sm font-medium text-black placeholder-zinc-500 outline-none"
+            class="w-full min-w-0 flex-1 border-r px-3 py-2 text-sm font-semibold text-black placeholder-zinc-500"
             id="{{ $id }}-query" type="search" name="query" value="{{ $query }}"
             placeholder="{{ __('search.placeholder') }}" enterkeyhint="search">
 
         <label class="sr-only" for="{{ $id }}-category">{{ __('search.category') }}</label>
         <select
-            class="hidden max-w-28 shrink-0 border-l border-zinc-200 px-2 py-2 text-[11px] font-semibold uppercase text-zinc-700 sm:block"
+            class="shrink-0 border-r-4 border-transparent px-2 py-2 pr-2 text-xs font-semibold uppercase text-black md:w-auto"
             id="{{ $id }}-category" name="category">
             <option value="all" @selected($category === 'all')>{{ __('search.all_categories') }}</option>
             <option value="product" @selected($category === 'product')>{{ __('search.products') }}</option>
@@ -23,8 +23,8 @@
             <option value="project" @selected($category === 'project')>{{ __('search.projects') }}</option>
         </select>
 
-        <button class="bg-brand-red hover:bg-brand-red-dark flex shrink-0 items-center justify-center self-stretch px-3 text-white transition" type="submit">
-            <x-lucide-search class="size-4" aria-hidden="true" />
+        <button class="shrink-0 bg-black px-3 py-2 text-white" type="submit">
+            <x-lucide-search class="size-5" aria-hidden="true" />
             <span class="sr-only">{{ __('search.submit') }}</span>
         </button>
     </form>

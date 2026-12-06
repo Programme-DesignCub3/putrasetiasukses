@@ -51,7 +51,6 @@
         @click.outside="open = false">
         <nav class="max-w-384! mx-auto clamp-[px,4,6] clamp-[py,3,4]" aria-label="Navigasi mobile">
             <div class="mb-3 border-b border-zinc-200 pb-3 md:hidden">
-                <p class="mb-2 text-[11px] font-semibold uppercase tracking-wide text-zinc-500">{{ __('search.title') }}</p>
                 <x-site.header.search id="header-search-mobile" />
             </div>
 

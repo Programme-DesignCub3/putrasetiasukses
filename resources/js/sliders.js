@@ -187,8 +187,8 @@ export function initHomeProjectSlider() {
 
     new Swiper(swiperEl, {
         modules: [Navigation, Autoplay],
-        slidesPerView: 1,
-        spaceBetween: 16,
+        slidesPerView: 1.15,
+        spaceBetween: 12,
         autoplay: {
             delay: 4000,
             disableOnInteraction: false,
@@ -198,17 +198,19 @@ export function initHomeProjectSlider() {
             prevEl: container.querySelector(".slider-nav-prev"),
         },
         breakpoints: {
-            640: {
-                slidesPerView: 2,
+            480: {
+                slidesPerView: 1.6,
+                spaceBetween: 14,
             },
-            768: {
-                slidesPerView: 3,
+            640: {
+                slidesPerView: 2.2,
+                spaceBetween: 16,
             },
             1024: {
-                slidesPerView: 4,
+                slidesPerView: 3,
             },
             1280: {
-                slidesPerView: 5,
+                slidesPerView: 4,
             },
         },
     });

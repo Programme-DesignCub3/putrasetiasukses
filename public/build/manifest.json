@@ -1,6 +1,6 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-Sh1ZrN-s.css",
+    "file": "assets/app-7idUs79q.css",
     "src": "resources/css/app.css",
     "isEntry": true,
     "name": "app",
@@ -8,12 +8,12 @@
       "app.css"
     ]
   },
-  "resources/css/assets/cta-bg.jpg": {
-    "file": "assets/cta-bg-DpzpAI4t.jpg",
-    "src": "resources/css/assets/cta-bg.jpg"
+  "resources/css/assets/cta-bg.webp": {
+    "file": "assets/cta-bg-DOJfvOm0.webp",
+    "src": "resources/css/assets/cta-bg.webp"
   },
   "resources/css/filament/admin/theme.css": {
-    "file": "assets/theme-BoaBPBGJ.css",
+    "file": "assets/theme-DR7xToOc.css",
     "src": "resources/css/filament/admin/theme.css",
     "isEntry": true,
     "name": "theme",
@@ -22,7 +22,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-BM0kBCco.js",
+    "file": "assets/app-cI3LlGYE.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -31,7 +31,7 @@
     ]
   },
   "resources/js/sliders.js": {
-    "file": "assets/sliders-DdW9leR3.js",
+    "file": "assets/sliders-CEldXLMo.js",
     "name": "sliders",
     "src": "resources/js/sliders.js",
     "isDynamicEntry": true,

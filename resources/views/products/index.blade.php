@@ -18,7 +18,7 @@
                     :level="2" :title="__('products.title')" subtitle="{{ __('products.intro') }}" />
             </div>
 
-            <div class="mt-6 rounded-2xl bg-white clamp-[p,4,8] shadow-lg ring-1 ring-black/5">
+            <div class="mt-6">
                 <livewire:product-list />
             </div>
         </x-site.layout.container>

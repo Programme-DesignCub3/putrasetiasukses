@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\ProductCategories\RelationManagers;
 
+use App\Filament\Resources\Products\ProductResource;
 use App\Models\Product;
 use Filament\Actions\AttachAction;
 use Filament\Actions\BulkActionGroup;
@@ -21,6 +22,7 @@ class ProductsRelationManager extends RelationManager
     {
         return $table
             ->recordTitle(fn (Product $record): string => $record->name)
+            ->recordUrl(fn (Product $record): string => ProductResource::getUrl('edit', ['record' => $record]))
             ->columns([
                 TextColumn::make('name')
                     ->label(__('admin.table.relation_manager.product.name'))

@@ -9,7 +9,6 @@ use Filament\Notifications\Notification;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
-use Illuminate\Support\Facades\Storage;
 use Inerba\DbConfig\AbstractPageSettings;
 use Inerba\DbConfig\DbConfig;
 
@@ -39,12 +38,6 @@ class WebsiteSettings extends AbstractPageSettings
     public function getDefaultData(): array
     {
         return [
-            'about' => [
-                'hero_image' => null,
-                'intro_image' => null,
-                'gallery_images' => [],
-                'video_url' => null,
-            ],
             'analytics' => [
                 'cookie_consent_enabled' => true,
                 'google_measurement_id' => config('services.google_analytics.measurement_id'),
@@ -68,14 +61,11 @@ class WebsiteSettings extends AbstractPageSettings
 
     public function save(): void
     {
-        $oldData = DbConfig::getGroup($this->settingName()) ?? [];
         $state = $this->form->getState();
 
         collect($state)->each(function ($setting, $key) {
             DbConfig::set($this->settingName().'.'.$key, $setting);
         });
-
-        $this->cleanRemovedFiles($oldData, $state);
 
         Notification::make()
             ->success()
@@ -84,47 +74,12 @@ class WebsiteSettings extends AbstractPageSettings
             ->send();
     }
 
-    protected function cleanRemovedFiles(array $old, array $new): void
-    {
-        $disk = 'public';
-
-        $oldAbout = $old['about'] ?? [];
-        $newAbout = $new['about'] ?? [];
-
-        $this->deleteIfChanged($oldAbout['hero_image'] ?? null, $newAbout['hero_image'] ?? null, $disk);
-        $this->deleteIfChanged($oldAbout['intro_image'] ?? null, $newAbout['intro_image'] ?? null, $disk);
-
-        $oldGallery = $this->normalizeFiles($oldAbout['gallery_images'] ?? []);
-        $newGallery = $this->normalizeFiles($newAbout['gallery_images'] ?? []);
-
-        foreach ($oldGallery as $file) {
-            if (! in_array($file, $newGallery)) {
-                Storage::disk($disk)->delete($file);
-            }
-        }
-    }
-
-    protected function deleteIfChanged(?string $old, ?string $new, string $disk): void
-    {
-        if ($old && $old !== $new && Storage::disk($disk)->exists($old)) {
-            Storage::disk($disk)->delete($old);
-        }
-    }
-
-    protected function normalizeFiles(mixed $files): array
-    {
-        if (is_string($files)) {
-            return json_decode($files, true) ?? [];
-        }
-
-        return $files ?? [];
-    }
-
     public function form(Schema $schema): Schema
     {
         return $schema
             ->components([
                 Section::make(__('admin.form.website_settings.section_contact'))
+                    ->aside()
                     ->schema([
                         Repeater::make('footer_phones')
                             ->label(__('admin.form.website_settings.footer_phones'))
@@ -152,6 +107,7 @@ class WebsiteSettings extends AbstractPageSettings
                             ->prefix('+'),
                     ]),
                 Section::make(__('admin.form.website_settings.section_social'))
+                    ->aside()
                     ->schema([
                         Grid::make(2)->schema([
                             TextInput::make('social_links.facebook')
@@ -206,6 +162,7 @@ class WebsiteSettings extends AbstractPageSettings
                         ]),
                     ]),
                 Section::make(__('admin.form.website_settings.section_cookie'))
+                    ->aside()
                     ->schema([
                         Toggle::make('analytics.cookie_consent_enabled')
                             ->label(__('admin.form.website_settings.cookie_consent'))

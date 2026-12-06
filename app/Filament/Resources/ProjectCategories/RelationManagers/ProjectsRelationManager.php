@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\ProjectCategories\RelationManagers;
 
+use App\Filament\Resources\Projects\ProjectResource;
 use App\Models\Project;
 use Filament\Actions\AttachAction;
 use Filament\Actions\BulkActionGroup;
@@ -21,6 +22,7 @@ class ProjectsRelationManager extends RelationManager
     {
         return $table
             ->recordTitle(fn (Project $record): string => $record->name)
+            ->recordUrl(fn (Project $record): string => ProjectResource::getUrl('edit', ['record' => $record]))
             ->columns([
                 TextColumn::make('name')
                     ->label(__('admin.table.relation_manager.project.name'))

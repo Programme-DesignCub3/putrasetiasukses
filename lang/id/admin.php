@@ -246,6 +246,7 @@ return [
         ],
         'contact_infolist' => [
             'section_detail' => 'Detail Pesan',
+            'section_sender' => 'Pengirim',
             'name' => 'Nama',
             'company' => 'Perusahaan',
             'phone' => 'Telepon',

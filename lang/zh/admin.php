@@ -246,6 +246,7 @@ return [
         ],
         'contact_infolist' => [
             'section_detail' => '消息详情',
+            'section_sender' => '发送者',
             'name' => '姓名',
             'company' => '公司',
             'phone' => '电话',

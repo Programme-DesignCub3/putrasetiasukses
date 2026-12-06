@@ -246,6 +246,7 @@ return [
         ],
         'contact_infolist' => [
             'section_detail' => 'Message Detail',
+            'section_sender' => 'Sender',
             'name' => 'Name',
             'company' => 'Company',
             'phone' => 'Phone',

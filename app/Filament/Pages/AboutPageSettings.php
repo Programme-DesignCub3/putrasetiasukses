@@ -91,6 +91,7 @@ class AboutPageSettings extends AbstractPageSettings
         return $schema
             ->components([
                 Section::make(__('admin.form.about_settings.section_gallery'))
+                    ->aside()
                     ->description(__('admin.form.about_settings.section_gallery_desc'))
                     ->schema([
                         FileUpload::make('gallery_images')
@@ -111,6 +112,7 @@ class AboutPageSettings extends AbstractPageSettings
                     ]),
 
                 Section::make(__('admin.form.about_settings.section_video'))
+                    ->aside()
                     ->description(__('admin.form.about_settings.section_video_desc'))
                     ->schema([
                         TextInput::make('youtube_url')

@@ -18,7 +18,8 @@ class TestimonialForm
                     ->schema([
                         Toggle::make('is_active')
                             ->label(__('admin.form.testimonial.active'))
-                            ->default(true),
+                            ->default(true)
+                            ->columnSpanFull(),
                         FilamentTranslatableFields::translate(
                             fn (string $locale): array => [
                                 FilamentTranslatableFields::textInput('name', 'Nama', $locale)
@@ -35,7 +36,8 @@ class TestimonialForm
                             label: __('admin.form.testimonial.content'),
                             columns: 1,
                         ),
-                    ]),
+                    ])
+                    ->columns(1),
             ]);
     }
 }

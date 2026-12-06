@@ -13,23 +13,32 @@ class ContactMessageInfolist
         return $schema
             ->components([
                 Section::make(__('admin.form.contact_infolist.section_detail'))
-                    ->columns(2)
                     ->schema([
-                        TextEntry::make('name')
-                            ->label(__('admin.form.contact_infolist.name')),
-                        TextEntry::make('company')
-                            ->label(__('admin.form.contact_infolist.company')),
-                        TextEntry::make('phone')
-                            ->label(__('admin.form.contact_infolist.phone')),
-                        TextEntry::make('email')
-                            ->label(__('admin.form.contact_infolist.email')),
                         TextEntry::make('subject')
                             ->label(__('admin.form.contact_infolist.subject'))
                             ->columnSpanFull(),
                         TextEntry::make('message')
                             ->label(__('admin.form.contact_infolist.message'))
                             ->columnSpanFull()
-                            ->markdown(),
+                            ->formatStateUsing(fn (?string $state): string => nl2br(e((string) $state)))
+                            ->html(),
+                    ]),
+
+                Section::make(__('admin.form.contact_infolist.section_sender'))
+                    ->columns(2)
+                    ->schema([
+                        TextEntry::make('name')
+                            ->label(__('admin.form.contact_infolist.name')),
+                        TextEntry::make('company')
+                            ->label(__('admin.form.contact_infolist.company'))
+                            ->placeholder('-'),
+                        TextEntry::make('phone')
+                            ->label(__('admin.form.contact_infolist.phone'))
+                            ->copyable(),
+                        TextEntry::make('email')
+                            ->label(__('admin.form.contact_infolist.email'))
+                            ->copyable()
+                            ->placeholder('-'),
                         TextEntry::make('created_at')
                             ->label(__('admin.form.contact_infolist.received'))
                             ->dateTime(),

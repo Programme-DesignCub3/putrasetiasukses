@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\ArticleCategories\RelationManagers;
 
+use App\Filament\Resources\Articles\ArticleResource;
 use App\Models\Article;
 use Filament\Actions\AttachAction;
 use Filament\Actions\BulkActionGroup;
@@ -21,6 +22,7 @@ class ArticlesRelationManager extends RelationManager
     {
         return $table
             ->recordTitle(fn (Article $record): string => $record->title)
+            ->recordUrl(fn (Article $record): string => ArticleResource::getUrl('edit', ['record' => $record]))
             ->columns([
                 TextColumn::make('title')
                     ->label(__('admin.table.relation_manager.article.title'))

@@ -79,7 +79,6 @@ class TestSeeder extends Seeder
                     'en' => 'High-quality product for various construction and industrial needs.',
                     'zh' => '适用于各种建筑和工业需求的高质量产品。',
                 ],
-                'main_image_url' => $data['file'],
                 'is_published' => true,
             ]);
             $product->categories()->syncWithoutDetaching([$category->id]);
@@ -141,7 +140,6 @@ class TestSeeder extends Seeder
                 'category' => $data['category'],
                 'title' => $data['title'],
                 'author' => fake()->name(),
-                'image_url' => $data['file'],
                 'excerpt' => $data['excerpt'],
                 'body' => [
                     'id' => fake()->paragraphs(3, true),
@@ -191,16 +189,25 @@ class TestSeeder extends Seeder
             'content' => ['id' => 'Pelayanan responsif dan stok material sangat membantu kebutuhan proyek kami.', 'en' => 'Responsive service and material stock helped our project needs.', 'zh' => '响应式服务和材料库存在我们工期紧张时极大地帮助了我们的项目需求。'],
         ]);
 
-        Partner::factory()->create([
-            'initial' => 'K',
-            'name' => 'Krakatau Steel',
-            'color' => '#0284c7',
-        ]);
-
-        Partner::factory()->create([
-            'initial' => 'S',
-            'name' => 'PT. Sahabat Baja Sejahtera',
-            'color' => '#0891b2',
-        ]);
+        foreach ([
+            'Krakatau Steel',
+            'PT. Sahabat Baja Sejahtera',
+            'Gunung Garuda',
+            'Master Steel',
+            'Lautan Steel',
+            'Krakatau Posco',
+            'Interworld Steel',
+            'JFE Steel',
+            'Nippon Steel',
+            'Toyo Kohan',
+            'Dharma Polimetal',
+            'Bakrie Metal',
+            'Hanil Jaya Steel',
+            'Sarana Steel',
+            'BlueScope Steel',
+            'Essar Steel',
+        ] as $name) {
+            Partner::factory()->create(['name' => $name]);
+        }
     }
 }

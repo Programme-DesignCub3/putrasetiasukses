@@ -65,3 +65,17 @@ test('product list ignores an unknown category slug', function () {
         ->assertSuccessful()
         ->assertDontSee('Kategori plat baja untuk kebutuhan proyek.');
 });
+
+test('product list sets the stagger origin to the selected category chip', function () {
+    $category = ProductCategory::factory()->create();
+
+    $this->withHeaders(['CF-IPCountry' => 'ID'])
+        ->get('/products?category='.$category->slug)
+        ->assertSuccessful()
+        ->assertSee('data-stagger-from="1"', false);
+
+    $this->withHeaders(['CF-IPCountry' => 'ID'])
+        ->get('/products')
+        ->assertSuccessful()
+        ->assertSee('data-stagger-from="0"', false);
+});

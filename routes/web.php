@@ -26,7 +26,6 @@ Route::localize(function (): void {
     Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
     Route::get('/articles/{article:slug}', [ArticleController::class, 'show'])->name('articles.show');
     Route::get('/contact', [ContactController::class, 'create'])->name('contact');
-    Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
     Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
     Route::get('/projects/{project:slug}', [ProjectController::class, 'show'])->name('projects.show');
     Route::get('/search', SearchController::class)->name('search');

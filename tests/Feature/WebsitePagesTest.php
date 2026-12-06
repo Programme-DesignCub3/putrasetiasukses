@@ -1,62 +1,72 @@
 <?php
 
+use App\Livewire\ContactForm;
 use App\Models\Article;
 use App\Models\ContactMessage;
-use App\Models\HeroSlide;
 use App\Models\Partner;
 use App\Models\Product;
 use App\Models\ProductCategory;
 use App\Models\Project;
-use App\Models\Testimonial;
 use App\Support\Sitemap\SitemapBuilder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Storage;
 use Inerba\DbConfig\DbConfig;
+use Livewire\Livewire;
 
 uses(RefreshDatabase::class);
 
-test('home page renders with shared site content', function () {
-    HeroSlide::factory()->create(['title' => 'Plat Lembaran Baja']);
+beforeEach(function (): void {
+    RateLimiter::clear('contact-form:127.0.0.1');
+});
 
+test('home page renders with shared site content', function () {
     $this->withHeaders(['Accept-Language' => 'id'])->get('/')
         ->assertSuccessful()
         ->assertSee('PT Putra Setia Sukses Bersama')
-        ->assertSee('Plat Lembaran')
-        ->assertSee('home-testimonials-swiper')
-        ->assertSee('home-partners-swiper');
+        ->assertSee('Katalog Produk')
+        ->assertSee('Mengapa Pelanggan Memilih')
+        ->assertSee('Minta<br>Penawaran', false);
 });
 
-test('home page partners render navigation arrows when partners exist', function () {
+test('home gallery renders settings images', function () {
+    Storage::fake('public');
+
+    UploadedFile::fake()->image('warehouse.jpg')
+        ->storeAs('about/gallery', 'warehouse.jpg', 'public');
+
+    DbConfig::set('about-page.gallery_images', ['about/gallery/warehouse.jpg']);
+
+    $this->withHeaders(['CF-IPCountry' => 'ID'])->get('/')
+        ->assertSuccessful()
+        ->assertSee('/storage/about/gallery/warehouse.jpg', false);
+});
+
+test('home page partners render in the logo cloud', function () {
     Partner::factory()->create([
         'name' => 'PT Mitra Sukses',
     ]);
 
     $this->withHeaders(['Accept-Language' => 'id'])->get('/')
         ->assertSuccessful()
-        ->assertSee('PT Mitra Sukses')
-        ->assertSee('home-partners-button-prev')
-        ->assertSee('home-partners-button-next');
+        ->assertSee('Partner Kami')
+        ->assertSee('alt="PT Mitra Sukses"', false);
 });
 
-test('home page testimonials show translated content', function () {
-    Testimonial::factory()->create([
-        'name' => ['id' => 'Jonathan Doe', 'en' => 'Jonathan Doe', 'zh' => '乔纳森·多伊'],
-        'content' => ['id' => 'Mitra yang profesional.', 'en' => 'A professional partner.', 'zh' => '专业的合作伙伴。'],
-    ]);
-
+test('home page advantages show translated content', function () {
     $this->withHeaders(['Accept-Language' => 'id'])->get('/')
         ->assertSuccessful()
-        ->assertSee('Mitra yang profesional.')
-        ->assertSee('Jonathan Doe')
-        ->assertDontSee('A professional partner.');
+        ->assertSee(__('home.advantages.0.title', locale: 'id'))
+        ->assertDontSee(__('home.advantages.0.title', locale: 'en'));
 
     $this->withHeaders(['Accept-Language' => 'en'])->get('/en')
         ->assertSuccessful()
-        ->assertSee('A professional partner.')
-        ->assertDontSee('Mitra yang profesional.');
+        ->assertSee(__('home.advantages.0.title', locale: 'en'))
+        ->assertDontSee(__('home.advantages.0.title', locale: 'id'));
 });
 
 test('about page renders hardcoded copy with settings media', function () {
@@ -73,8 +83,7 @@ test('about page renders hardcoded copy with settings media', function () {
         ->assertSee('Tentang Kami')
         ->assertSee('Visi')
         ->assertSee('Misi')
-        ->assertSee('Galeri')
-        ->assertSee('/storage/about/gallery/warehouse.jpg', false);
+        ->assertSee('test-video');
 });
 
 test('product page renders managed content', function () {
@@ -84,15 +93,14 @@ test('product page renders managed content', function () {
         ->assertSuccessful()
         ->assertSee('Produk')
         ->assertSee($product->getTranslation('name', 'id'))
-        ->assertSee('Lihat Detail');
+        ->assertSee(route('products.show', $product), false);
 
     $this->withHeaders(['CF-IPCountry' => 'ID'])->get('/products/'.$product->slug)
         ->assertSuccessful()
         ->assertSee($product->getTranslation('name', 'id'))
         ->assertSee('Deskripsi Barang')
         ->assertSee('Pesan & Hubungi')
-        ->assertSee('gallery-main')
-        ->assertSee('gallery-thumbs');
+        ->assertSee('gallery-main');
 });
 
 test('article pages render managed content', function () {
@@ -163,6 +171,40 @@ test('search page renders and accepts search query', function () {
         ->assertSee('Search');
 });
 
+test('search header form filters results by category', function () {
+    Product::factory()->create([
+        'name' => [
+            'id' => 'HeaderUniqueProduct',
+            'en' => 'HeaderUniqueProduct',
+            'zh' => 'HeaderUniqueProduct',
+        ],
+    ]);
+    Project::factory()->create([
+        'name' => [
+            'id' => 'HeaderUniqueProject',
+            'en' => 'HeaderUniqueProject',
+            'zh' => 'HeaderUniqueProject',
+        ],
+    ]);
+
+    $this->withHeaders(['CF-IPCountry' => 'ID'])->get('/search')
+        ->assertSuccessful()
+        ->assertSee('name="query"', false)
+        ->assertSee('name="category"', false)
+        ->assertSee(route('search'), false)
+        ->assertSee(__('search.all_categories'));
+
+    $this->withHeaders(['CF-IPCountry' => 'ID'])->get('/search?query=HeaderUnique&category=product')
+        ->assertSuccessful()
+        ->assertSee('HeaderUniqueProduct')
+        ->assertDontSee('HeaderUniqueProject');
+
+    $this->withHeaders(['CF-IPCountry' => 'ID'])->get('/search?query=HeaderUnique&category=all')
+        ->assertSuccessful()
+        ->assertSee('HeaderUniqueProduct')
+        ->assertSee('HeaderUniqueProject');
+});
+
 test('cookie consent banner prepares google analytics without loading it immediately', function () {
     config(['services.google_analytics.measurement_id' => 'G-TEST123']);
 
@@ -187,35 +229,29 @@ test('cookie consent banner can be disabled while analytics remains configured',
         ->assertSee('G-TEST123');
 });
 
-test('media library images override legacy placeholder urls', function () {
+test('media library images are used for article and product pages', function () {
     Storage::fake('public');
 
-    $article = Article::factory()->create([
-        'image_url' => 'https://placehold.co/640x420/000000/ffffff?text=Legacy',
-    ]);
-
+    $article = Article::factory()->create();
     $article
         ->addMedia(UploadedFile::fake()->image('article-cover.jpg'))
         ->toMediaCollection(Article::ImageCollection);
 
-    $product = Product::factory()->create([
-        'main_image_url' => 'https://placehold.co/640x420/000000/ffffff?text=Legacy',
-    ]);
-
+    $product = Product::factory()->create();
     $product
         ->addMedia(UploadedFile::fake()->image('product-main.jpg'))
         ->toMediaCollection(Product::MainImageCollection);
 
-    expect($article->fresh()->image_url)->toContain('article-cover.jpg')
-        ->and($product->fresh()->main_image_url)->toContain('product-main.jpg');
+    expect($article->fresh()->image_url)->toContain('article-cover-web.webp')
+        ->and($product->fresh()->main_image_url)->toContain('product-main-web.webp');
 
     $this->withHeaders(['Accept-Language' => 'id'])->get('/articles/'.$article->slug)
         ->assertSuccessful()
-        ->assertSee('article-cover.jpg');
+        ->assertSee('article-cover-web.webp');
 
     $this->withHeaders(['Accept-Language' => 'id'])->get('/products/'.$product->slug)
         ->assertSuccessful()
-        ->assertSee('product-main.jpg');
+        ->assertSee('product-main-web.webp');
 });
 
 test('categories have their own translatable details and media', function () {
@@ -227,7 +263,6 @@ test('categories have their own translatable details and media', function () {
             'en' => 'Steel plate category for project needs.',
             'zh' => '项目用钢板类别。',
         ],
-        'image_url' => 'https://placehold.co/640x420/000000/ffffff?text=Legacy',
     ]);
 
     $category
@@ -239,11 +274,11 @@ test('categories have their own translatable details and media', function () {
         ->toMediaCollection(ProductCategory::GalleryCollection);
 
     expect($category->fresh()->description)->toBe('Kategori plat baja untuk kebutuhan proyek.')
-        ->and($category->fresh()->image_url)->toContain('category-cover.jpg')
+        ->and($category->fresh()->image_url)->toContain('category-cover-thumb.webp')
         ->and($category->fresh()->gallery_images)
         ->toHaveCount(1)
         ->and($category->fresh()->gallery_images[0]['url'])
-        ->toContain('category-gallery.jpg');
+        ->toContain('category-gallery-web.webp');
 });
 
 test('sitemap exposes localized public urls', function () {
@@ -313,6 +348,7 @@ test('sitemap builder generates valid xml with all static pages', function () {
 });
 
 test('contact form stores messages', function () {
+    config()->set('services.recaptcha.site_key', 'test-site');
     config()->set('services.recaptcha.secret_key', 'test-secret');
 
     Http::fake([
@@ -322,17 +358,110 @@ test('contact form stores messages', function () {
         ]),
     ]);
 
-    $this->post('/contact', [
-        'name' => 'Budi',
-        'company' => 'PT Contoh',
-        'phone' => '08123456789',
-        'email' => 'budi@example.com',
-        'subject' => 'Permintaan Plat',
-        'message' => 'Mohon info harga plat hitam.',
-        'recaptcha_token' => 'fake-token',
-    ])->assertRedirect();
+    Livewire::test(ContactForm::class)
+        ->set('name', 'Budi')
+        ->set('company', 'PT Contoh')
+        ->set('phone', '08123456789')
+        ->set('email', 'budi@example.com')
+        ->set('subject', 'Permintaan Plat')
+        ->set('message', 'Mohon info harga plat hitam.')
+        ->set('recaptchaToken', 'fake-token')
+        ->call('submit')
+        ->assertHasNoErrors()
+        ->assertSet('success', true)
+        ->assertSet('name', '')
+        ->assertSee('wire:submit="submit"', false)
+        ->call('dismissStatus')
+        ->assertSet('success', false);
 
     expect(ContactMessage::query()->where('phone', '08123456789')->exists())->toBeTrue();
+});
+
+test('contact form rejects invalid input', function () {
+    Livewire::test(ContactForm::class)
+        ->set('name', '   ')
+        ->set('phone', 'abc')
+        ->set('email', 'not-an-email')
+        ->set('subject', '   ')
+        ->set('message', '   ')
+        ->call('submit')
+        ->assertHasErrors(['name', 'phone', 'email', 'subject', 'message'])
+        ->assertSet('success', false);
+
+    expect(ContactMessage::count())->toBe(0);
+});
+
+test('contact form silently discards honeypot submissions', function () {
+    Livewire::test(ContactForm::class)
+        ->set('website', 'https://spam.example')
+        ->call('submit')
+        ->assertHasNoErrors()
+        ->assertSet('success', true);
+
+    expect(ContactMessage::count())->toBe(0);
+});
+
+test('contact form is rate limited', function () {
+    for ($attempt = 0; $attempt < 5; $attempt++) {
+        RateLimiter::hit('contact-form:127.0.0.1', 60);
+    }
+
+    Livewire::test(ContactForm::class)
+        ->set('name', 'Budi')
+        ->set('phone', '08123456789')
+        ->set('subject', 'Permintaan Plat')
+        ->set('message', 'Mohon info harga plat hitam.')
+        ->call('submit')
+        ->assertHasErrors(['rate_limit'])
+        ->assertSet('success', false);
+
+    expect(ContactMessage::count())->toBe(0);
+});
+
+test('contact form shows an error when saving fails', function () {
+    $listener = 'eloquent.creating: '.ContactMessage::class;
+
+    Event::listen($listener, fn () => throw new RuntimeException('Database unavailable.'));
+
+    Livewire::test(ContactForm::class)
+        ->set('name', 'Budi')
+        ->set('phone', '08123456789')
+        ->set('subject', 'Permintaan Plat')
+        ->set('message', 'Mohon info harga plat hitam.')
+        ->call('submit')
+        ->assertHasErrors(['send'])
+        ->assertSet('success', false)
+        ->assertSee('wire:submit="submit"', false)
+        ->call('dismissStatus')
+        ->assertHasNoErrors();
+
+    Event::forget($listener);
+
+    expect(ContactMessage::count())->toBe(0);
+});
+
+test('contact form rejects a failed recaptcha', function () {
+    config()->set('services.recaptcha.site_key', 'test-site');
+    config()->set('services.recaptcha.secret_key', 'test-secret');
+
+    Http::fake([
+        'https://www.google.com/recaptcha/api/siteverify' => Http::response([
+            'success' => false,
+            'score' => 0.1,
+        ]),
+    ]);
+
+    Livewire::test(ContactForm::class)
+        ->set('name', 'Budi')
+        ->set('phone', '08123456789')
+        ->set('subject', 'Permintaan Plat')
+        ->set('message', 'Mohon info harga plat hitam.')
+        ->set('recaptchaToken', 'bad-token')
+        ->call('submit')
+        ->assertHasErrors(['recaptcha'])
+        ->assertSet('success', false);
+
+    expect(ContactMessage::count())->toBe(0);
 });
 
 test('localized public routes render in english and chinese', function () {

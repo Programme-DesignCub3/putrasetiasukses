@@ -12,5 +12,7 @@ return [
     'send' => '发送',
     'locations' => '位置和联系方式',
     'success' => '您的信息已发送。我们的团队会尽快联系您。',
+    'send_failed' => '由于技术问题，信息发送失败，请重试。',
+    'too_many_requests' => '尝试次数过多，请在 :seconds 秒后重试。',
     'recaptcha_failed' => '安全验证失败，请重试。',
 ];

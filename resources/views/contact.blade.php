@@ -14,7 +14,7 @@
         {{-- <x-site.layout.page-hero :title="__('contact.title')" :image="asset('assets/contact-hero.png')" /> --}}
 
         <x-site.layout.container class="clamp-[py,10,14]">
-            <x-site.section-heading :level="2" :title="__('contact.message_title')" titleClass="text-brand-red!" />
+            <x-site.section-heading :level="1" :title="__('contact.message_title')" titleClass="text-brand-red!" />
 
             <div class="mt-6 rounded-2xl bg-white p-4 shadow-md ring-1 ring-black/5 sm:p-6 lg:p-8">
                 <livewire:contact-form />

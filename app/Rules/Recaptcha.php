@@ -16,7 +16,7 @@ class Recaptcha implements ValidationRule
         );
 
         if (! $verified) {
-            $fail('contact.recaptcha_failed');
+            $fail(__('contact.recaptcha_failed'));
         }
     }
 }

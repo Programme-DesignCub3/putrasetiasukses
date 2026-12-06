@@ -11,11 +11,11 @@
 
 <header class="sticky top-0 z-40 bg-white shadow-sm" x-data="{ open: false }" @keydown.escape.window="open = false">
     <x-site.header.note />
-    <x-site.layout.container
-        class="clamp-[py,4,7] max-w-384! mx-auto px-4">
-        <div class="flex items-center justify-between clamp-[gap,2,4]">
-            <div class="flex min-w-0 items-center clamp-[gap,2,4]">
-                <button class="inline-flex clamp-[size,9,10] shrink-0 items-center justify-center rounded-lg border border-zinc-200 text-black transition hover:bg-zinc-50 xl:hidden"
+    <x-site.layout.container class="clamp-[py,4,7] max-w-384! mx-auto px-4">
+        <div class="clamp-[gap,4,8] flex items-center justify-between">
+            <div class="clamp-[gap,2,4] flex min-w-0 items-center">
+                <button
+                    class="clamp-[size,9,10] inline-flex shrink-0 items-center justify-center rounded-lg border border-zinc-200 text-black transition hover:bg-zinc-50 xl:hidden"
                     type="button" @click="open = !open" :aria-expanded="open" aria-controls="mobile-menu"
                     aria-label="{{ __('site.navigation.menu') }}">
                     <x-lucide-menu class="size-5" x-show="!open" />
@@ -25,7 +25,7 @@
                 <a class="clamp-[w,10,20] shrink-0" href="{{ route('home') }}">
                     <x-site.logo />
                 </a>
-                <div class="min-w-0 leading-tight uppercase">
+                <div class="min-w-0 uppercase leading-tight">
                     <p class="clamp-[text,0.72rem,1.75rem] font-semibold text-zinc-950">
                         PT Putra Setia Sukses Bersama
                     </p>
@@ -35,8 +35,8 @@
                 </div>
             </div>
 
-            <div class="flex min-w-0 flex-1 items-center justify-end clamp-[gap,2,3]">
-                <div class="hidden min-w-0 w-full xl:block">
+            <div class="clamp-[gap,2,3] flex min-w-0 flex-1 items-center justify-end">
+                <div class="hidden w-full min-w-0 lg:block">
                     <x-site.header.search id="header-search-desktop" />
                 </div>
                 <x-site.language-switcher />
@@ -44,22 +44,24 @@
         </div>
     </x-site.layout.container>
 
-    <div id="mobile-menu" class="border-t border-zinc-200 bg-white xl:hidden" x-show="open" x-cloak
+    <div class="border-t border-zinc-200 bg-white xl:hidden" id="mobile-menu" x-show="open" x-cloak
         x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2"
         x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150"
         x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2"
         @click.outside="open = false">
-        <nav class="max-w-384! mx-auto clamp-[px,4,6] clamp-[py,3,4]" aria-label="Navigasi mobile">
-            <div class="mb-3 border-b border-zinc-200 pb-3 md:hidden">
+        <nav class="max-w-384! clamp-[px,4,6] clamp-[py,3,4] mx-auto" aria-label="Navigasi mobile">
+            <div class="mb-3 border-b border-zinc-200 pb-3 lg:hidden">
                 <x-site.header.search id="header-search-mobile" />
             </div>
 
-            <div class="flex flex-col clamp-[gap,1,1.5]">
+            <div class="clamp-[gap,1,1.5] flex flex-col">
                 @foreach ($navigation as $item)
                     <a href="{{ $item['url'] }}" @class([
                         'flex items-center justify-between rounded-xl clamp-[px,3,4] clamp-[py,2.5,3] text-sm font-semibold uppercase tracking-wide transition',
-                        'bg-brand-red text-white shadow-sm' => request()->routeIs('*.' . $item['key']),
-                        'text-zinc-800 hover:bg-zinc-100' => ! request()->routeIs('*.' . $item['key']),
+                        'bg-brand-red text-white shadow-sm' => request()->routeIs(
+                            '*.' . $item['key']),
+                        'text-zinc-800 hover:bg-zinc-100' => !request()->routeIs(
+                            '*.' . $item['key']),
                     ]) @click="open = false">
                         <span>{{ $item['label'] }}</span>
                         <x-lucide-chevron-right class="size-4 opacity-60" />

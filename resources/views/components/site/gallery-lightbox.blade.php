@@ -1,5 +1,5 @@
 <template x-teleport="body">
-    <div x-show="isOpen" x-cloak
+    <div x-show="isOpen && currentImage" x-cloak
         class="fixed inset-0 z-50 flex items-center justify-center"
         x-on:keydown.escape.window="close()"
         x-on:keydown.arrow-right.window="next()"
@@ -18,10 +18,10 @@
             x-on:dblclick="toggleZoom"
             style="cursor: zoom-in"
             x-bind:style="scale > 1 ? 'cursor: grab' : 'cursor: zoom-in'">
-            <img class="max-h-[90vh] max-w-[95vw] rounded object-contain drop-shadow-2xl transition-transform duration-200 ease-out"
-                x-bind:src="currentImage.url"
-                x-bind:alt="currentImage.alt"
-                x-bind:style="transformStyle ? `transform: ${transformStyle}` : ''"
+            <img class="lightbox-image max-h-[90vh] max-w-[95vw] rounded object-contain drop-shadow-2xl transition-[transform,opacity] duration-200 ease-out"
+                x-bind:src="currentImage?.url"
+                x-bind:alt="currentImage?.alt"
+                x-bind:style="transformStyle ? `transform: ${transformStyle}; opacity: ${imageOpacity}` : `opacity: ${imageOpacity}`"
                 @click="toggleZoom">
         </div>
 
@@ -42,7 +42,7 @@
                         class="size-2.5 rounded-full transition"
                         x-bind:class="i === currentIndex ? 'bg-white' : 'bg-white/40'"
                         type="button"
-                        @click="currentIndex = i; scale = 1; panX = 0; panY = 0">
+                        @click="goTo(i)">
                     </button>
                 </template>
             </div>

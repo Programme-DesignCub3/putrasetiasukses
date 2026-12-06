@@ -64,7 +64,7 @@
             </div>
 
             <div class="mt-3 flex items-center justify-between gap-3 border-t border-zinc-200 px-1 pt-3 sm:hidden">
-                <span class="text-xs font-semibold uppercase tracking-wide text-zinc-500">{{ __('site.language') ?? 'Language' }}</span>
+                <span class="text-xs font-semibold uppercase tracking-wide text-zinc-500">Language</span>
                 <x-site.language-switcher />
             </div>
         </nav>
@@ -72,12 +72,6 @@
 </header>
 
 <div class="hidden bg-white xl:block">
-    <x-site.layout.container class="max-w-384! mx-auto px-4 pb-3">
-        <x-site.header.nav />
-    </x-site.layout.container>
-</div>
-
-<div class="bg-white">
     <x-site.layout.container class="max-w-384! mx-auto px-4 pb-3">
         <x-site.header.nav />
     </x-site.layout.container>

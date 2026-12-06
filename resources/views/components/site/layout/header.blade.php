@@ -35,8 +35,8 @@
                 </div>
             </div>
 
-            <div class="flex shrink-0 items-center clamp-[gap,2,3]">
-                <div class="hidden w-72 md:block lg:w-96">
+            <div class="flex min-w-0 flex-1 items-center justify-end clamp-[gap,2,3]">
+                <div class="hidden min-w-0 w-full md:block">
                     <x-site.header.search id="header-search-desktop" />
                 </div>
                 <x-site.language-switcher />

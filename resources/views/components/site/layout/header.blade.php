@@ -9,8 +9,12 @@
     ];
 @endphp
 
-<div class="contents" x-data="{ open: false }" @keydown.escape.window="open = false">
-    <header class="sticky top-0 z-40 bg-white shadow-sm">
+<div class="contents" x-data="{ open: false, reveal: false, scrolled: false, navHeight: 82 }"
+    @keydown.escape.window="open = false" @resize.window="navHeight = $refs.nav.scrollHeight"
+    x-init="scrolled = window.scrollY > 80; $nextTick(() => navHeight = $refs.nav.scrollHeight)"
+    @scroll.window="scrolled = window.scrollY > 80">
+    <header class="sticky top-0 z-40 bg-white shadow-sm" @mouseenter="reveal = true" @mouseleave="reveal = false"
+        @focusin="reveal = true" @focusout="if (!$el.contains($event.relatedTarget)) reveal = false">
     <x-site.header.note />
     <x-site.layout.container class="clamp-[py,4,7] max-w-384! mx-auto px-4">
         <div class="clamp-[gap,4,8] flex items-center justify-between">
@@ -74,12 +78,16 @@
         </nav>
     </div>
 
-    <div class="hidden bg-white xl:block">
+    <div x-ref="nav"
+        class="absolute inset-x-0 top-full hidden overflow-hidden bg-white transition-all duration-300 ease-out motion-reduce:transition-none xl:block"
+        :class="(!scrolled || reveal) ? 'max-h-28 opacity-100' : 'max-h-0 opacity-0'">
         <x-site.layout.container class="max-w-384! mx-auto px-4 pb-3">
             <x-site.header.nav />
         </x-site.layout.container>
     </div>
     </header>
+
+    <div class="hidden xl:block" :style="{ height: navHeight + 'px' }" aria-hidden="true"></div>
 
     <div class="fixed inset-0 z-30 bg-black/50 xl:hidden" x-show="open" x-cloak @click="open = false"
         x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0"

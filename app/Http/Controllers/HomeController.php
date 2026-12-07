@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Article;
 use App\Models\Partner;
 use App\Models\ProductCategory;
 use App\Support\SeoMetadataBuilder;
@@ -26,6 +27,11 @@ class HomeController extends Controller
             'partners' => Partner::query()
                 ->where('is_active', true)
                 ->ordered()
+                ->get(),
+            'latestArticle' => Article::query()
+                ->where('is_published', true)
+                ->latest()
+                ->limit(8)
                 ->get(),
             'aboutPage' => DbConfig::getGroup('about-page') ?? [
                 'gallery_images' => [],

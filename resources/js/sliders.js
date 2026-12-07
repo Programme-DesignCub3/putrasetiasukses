@@ -141,3 +141,34 @@ export function initCategorySlider() {
         },
     });
 }
+
+export function initHomeArticleSlider() {
+    const container = document.querySelector("[data-home-articles]");
+
+    if (!container) return;
+
+    const swiperEl = container.querySelector("#home-articles-swiper");
+
+    if (!swiperEl) return;
+
+    new Swiper(swiperEl, {
+        modules: [Navigation],
+        slidesPerView: 2,
+        spaceBetween: 8,
+        navigation: {
+            nextEl: container.querySelector(".slider-nav-next"),
+            prevEl: container.querySelector(".slider-nav-prev"),
+        },
+        breakpoints: {
+            640: {
+                slidesPerView: 3,
+                spaceBetween: 16,
+            },
+
+            1024: {
+                slidesPerView: 5,
+                spaceBetween: 24,
+            },
+        },
+    });
+}

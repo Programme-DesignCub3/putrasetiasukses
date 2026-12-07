@@ -13,30 +13,28 @@
     x-data="aboutGallery({ images: {{ $aboutGalleryJson }} })">
 
 
-    {{-- <div class="text-brand-red uppercase">
-        <h2 class="clamp-[text,2xl,4xl] font-bold">Our Gallery</h2>
-        <p class="clamp-[text,sm,xl]">More Than Steel, We Deliver Confidence</p>
-    </div> --}}
+    <x-site.section-heading class="text-brand-red text-left!" :title="__('home.gallery_title')" :subtitle="__('home.gallery_subtitle')"
+        titleClass="uppercase text-brand-red! font-bold! tracking-tight"
+        subtitleClass="clamp-[text,xl,3xl]! mt-3! text-black! leading-snug" />
 
-    <x-site.section-heading class="text-brand-red text-left!" :title="__('home.gallery_title')"
-        :subtitle="__('home.gallery_subtitle')" titleClass="uppercase text-brand-red!"
-        subtitleClass="text-black!" />
-
-    <div class="about-gallery-nav relative md:clamp-[mr,0,24]">
+    <div class="about-gallery-nav md:clamp-[mr,0,24] relative">
         <div class="gallery-slider swiper relative px-10 sm:px-12 md:px-0">
             <div class="swiper-wrapper">
                 @foreach ($slides as $slideImages)
                     <div class="swiper-slide">
-                        <div class="grid grid-cols-[minmax(0,2fr)_repeat(4,minmax(0,1fr))] grid-rows-2 gap-1.5 sm:gap-2 md:grid-cols-4 md:grid-rows-none">
+                        <div
+                            class="grid grid-cols-[minmax(0,2fr)_repeat(4,minmax(0,1fr))] grid-rows-2 gap-1.5 sm:gap-2 md:grid-cols-4 md:grid-rows-none">
                             @foreach ($slideImages as $image)
                                 @php $globalIndex = $loop->parent->iteration * 8 - 8 + $loop->iteration - 1; @endphp
                                 <button @class([
                                     'cursor-pointer overflow-clip rounded-xl',
                                     'row-span-2 md:row-span-1' => $loop->first,
                                 ]) type="button" @click="open({{ $globalIndex }})">
-                                    <img class="{{ $loop->first ? 'h-full min-h-0 md:aspect-square md:h-auto' : 'aspect-square' }} w-full bg-zinc-100 object-cover" src="{{ $image['url'] }}"
-                                        alt="{{ $image['alt'] }}" width="900" height="900" loading="lazy" decoding="async"
-                                        data-fallback="{{ asset('assets/placeholder-image.svg') }}" data-fallback-remove="object-cover" data-fallback-add="object-contain p-4">
+                                    <img class="{{ $loop->first ? 'h-full min-h-0 md:aspect-square md:h-auto' : 'aspect-square' }} w-full bg-zinc-100 object-cover"
+                                        data-fallback="{{ asset('assets/placeholder-image.svg') }}"
+                                        data-fallback-remove="object-cover" data-fallback-add="object-contain p-4"
+                                        src="{{ $image['url'] }}" alt="{{ $image['alt'] }}" width="900"
+                                        height="900" loading="lazy" decoding="async">
                                 </button>
                             @endforeach
                         </div>
@@ -45,12 +43,15 @@
             </div>
         </div>
 
-        <x-site.slider-nav class="slider-nav-prev left-0 rounded-full bg-white/85 shadow-md md:clamp-[left,-8,-12,@md]" direction="prev" />
-        <x-site.slider-nav class="slider-nav-next right-0 rounded-full bg-white/85 shadow-md md:clamp-[right,-8,-12,@md]" direction="next" />
+        <x-site.slider-nav class="slider-nav-prev md:clamp-[left,-8,-12,@md] left-0 rounded-full bg-white/85 shadow-md"
+            direction="prev" />
+        <x-site.slider-nav
+            class="slider-nav-next md:clamp-[right,-8,-12,@md] right-0 rounded-full bg-white/85 shadow-md"
+            direction="next" />
 
-        <div class="about-lb-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/80" x-show="isOpen && currentImage"
-            x-cloak role="dialog" aria-modal="true" aria-label="{{ __('site.gallery') }}"
-            x-effect="document.body.classList.toggle('overflow-hidden', isOpen)"
+        <div class="about-lb-overlay fixed inset-0 z-50 flex items-center justify-center bg-black/80"
+            x-show="isOpen && currentImage" x-cloak role="dialog" aria-modal="true"
+            aria-label="{{ __('site.gallery') }}" x-effect="document.body.classList.toggle('overflow-hidden', isOpen)"
             @keydown.escape.window="close()" @keydown.arrow-right.window="next()" @keydown.arrow-left.window="prev()"
             x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0"
             x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-200"
@@ -62,8 +63,8 @@
                     <x-lucide-x class="size-4" stroke-width="3" />
                 </button>
                 <img class="about-lb-image max-h-[90vh] max-w-[95vw] rounded object-contain drop-shadow-2xl"
-                    x-bind:src="currentImage?.url" x-bind:alt="currentImage?.alt" width="1600" height="1200" decoding="async" x-show="currentImage"
-                    data-fallback="{{ asset('assets/placeholder-image.svg') }}">
+                    data-fallback="{{ asset('assets/placeholder-image.svg') }}" x-bind:src="currentImage?.url"
+                    x-bind:alt="currentImage?.alt" width="1600" height="1200" decoding="async" x-show="currentImage">
             </div>
             <template x-if="images.length > 1">
                 <div class="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 gap-2">

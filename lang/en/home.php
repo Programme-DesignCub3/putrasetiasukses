@@ -15,7 +15,7 @@ return [
     'catalog_view_all' => 'View All Categories',
     'product_section_title' => 'Our Products',
     'gallery_title' => 'Our Gallery',
-    'gallery_subtitle' => 'More Than Steel, We Deliver Confidence',
+    'gallery_subtitle' => 'More Than Steel. We Deliver Confidence.',
     'request_quotation' => 'Request Quotation',
     'explore_products' => 'Explore Products',
     'advantages_subtitle' => 'Why Choose PT Putra Setia Sukses Bersama?',

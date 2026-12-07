@@ -10,7 +10,8 @@ document.addEventListener(
 
         if (!(img instanceof HTMLImageElement) || !img.dataset.fallback) return;
 
-        const fallback = img.dataset.fallback || document.body.dataset.imageFallback;
+        const fallback =
+            img.dataset.fallback || document.body.dataset.imageFallback;
 
         if (!fallback || img.src === fallback) return;
 
@@ -18,11 +19,15 @@ document.addEventListener(
         img.src = fallback;
 
         if (img.dataset.fallbackRemove) {
-            img.classList.remove(...img.dataset.fallbackRemove.split(" ").filter(Boolean));
+            img.classList.remove(
+                ...img.dataset.fallbackRemove.split(" ").filter(Boolean),
+            );
         }
 
         if (img.dataset.fallbackAdd) {
-            img.classList.add(...img.dataset.fallbackAdd.split(" ").filter(Boolean));
+            img.classList.add(
+                ...img.dataset.fallbackAdd.split(" ").filter(Boolean),
+            );
         }
     },
     true,
@@ -330,7 +335,8 @@ document.addEventListener("alpine:init", () => {
         prev() {
             if (this.images.length === 0) return;
             this.transitionTo(
-                (this.currentIndex - 1 + this.images.length) % this.images.length,
+                (this.currentIndex - 1 + this.images.length) %
+                    this.images.length,
             );
         },
 
@@ -428,7 +434,8 @@ document.addEventListener("alpine:init", () => {
         prev() {
             if (this.images.length === 0) return;
             this.currentIndex =
-                (this.currentIndex - 1 + this.images.length) % this.images.length;
+                (this.currentIndex - 1 + this.images.length) %
+                this.images.length;
         },
 
         goTo(index) {
@@ -447,7 +454,8 @@ document.addEventListener("alpine:init", () => {
             if (children.length === 0) return;
 
             const from = this.$el.dataset.staggerFrom ?? null;
-            const originChanged = this.lastFrom !== null && from !== this.lastFrom;
+            const originChanged =
+                this.lastFrom !== null && from !== this.lastFrom;
             const useOrigin = mode !== "page" || originChanged;
 
             this.lastFrom = from;
@@ -550,7 +558,6 @@ document.addEventListener("alpine:init", () => {
             this.observer?.disconnect();
         },
     }));
-
 });
 
 const hasSliders = () =>
@@ -568,12 +575,14 @@ if (hasSliders()) {
         ({
             initAboutSlider,
             initProductGalleries,
+            initHomeArticleSlider,
             initFeaturedArticlesSlider,
             initCategorySlider,
         }) => {
             const run = () => {
                 initAboutSlider();
                 initProductGalleries();
+                initHomeArticleSlider();
                 initFeaturedArticlesSlider();
             };
 

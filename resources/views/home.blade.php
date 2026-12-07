@@ -58,11 +58,36 @@
         </x-site.layout.container>
 
         <x-site.layout.container class="clamp-[my,8,12]">
-            <div class="clamp-[p,4,8] rounded-2xl bg-white shadow-lg ring-1 ring-black/5 max-sm:rounded-none max-sm:bg-transparent max-sm:p-0 max-sm:shadow-none max-sm:ring-0">
+            <div
+                class="clamp-[p,4,8] rounded-2xl bg-white shadow-lg ring-1 ring-black/5 max-sm:rounded-none max-sm:bg-transparent max-sm:p-0 max-sm:shadow-none max-sm:ring-0">
                 <x-about.section.gallery :data="$aboutPage['gallery_images'] ?? []" />
             </div>
         </x-site.layout.container>
 
+        {{-- * latest Article --}}
+        @if ($latestArticle->isNotEmpty())
+            <x-site.layout.container class="my-12">
+                <div data-home-articles>
+                    <x-site.section-heading title="NEWS & ARTICLES" titleClass="text-brand-red " />
+
+                    <div class="relative mt-4">
+                        <x-site.slider-nav class="slider-nav-prev clamp-[left,-6,-12,@md]" direction="prev" />
+
+                        <div class="swiper min-w-0 flex-1 overflow-hidden" id="home-articles-swiper">
+                            <div class="swiper-wrapper">
+                                @foreach ($latestArticle as $article)
+                                    <div class="swiper-slide">
+                                        <x-articles.home-slider-card :article="$article" />
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+
+                        <x-site.slider-nav class="slider-nav-next clamp-[right,-6,-12,@md]" direction="next" />
+                    </div>
+                </div>
+            </x-site.layout.container>
+        @endif
 
         {{-- * Advantage --}}
         <x-home.advantages :items="$advantages" />

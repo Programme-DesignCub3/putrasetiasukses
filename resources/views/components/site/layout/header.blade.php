@@ -59,7 +59,7 @@
             <div class="clamp-[gap,1,1.5] flex flex-col">
                 @foreach ($navigation as $item)
                     <a href="{{ $item['url'] }}" @class([
-                        'flex items-center justify-between rounded-xl clamp-[px,3,4] clamp-[py,2.5,3] text-sm font-semibold uppercase tracking-wide transition',
+                        'flex items-center justify-between rounded-xl clamp-[px,3,4] clamp-[py,2.5,3] text-[0.8125rem] font-semibold uppercase tracking-wide transition',
                         'bg-brand-red text-white shadow-sm' => request()->routeIs(
                             '*.' . $item['key']),
                         'text-zinc-800 hover:bg-zinc-100' => !request()->routeIs(

@@ -9,7 +9,8 @@
     ];
 @endphp
 
-<header class="sticky top-0 z-40 bg-white shadow-sm" x-data="{ open: false }" @keydown.escape.window="open = false">
+<div class="contents" x-data="{ open: false }" @keydown.escape.window="open = false">
+    <header class="sticky top-0 z-40 bg-white shadow-sm">
     <x-site.header.note />
     <x-site.layout.container class="clamp-[py,4,7] max-w-384! mx-auto px-4">
         <div class="clamp-[gap,4,8] flex items-center justify-between">
@@ -72,10 +73,16 @@
             </div>
         </nav>
     </div>
-</header>
 
-<div class="hidden bg-white xl:block">
-    <x-site.layout.container class="max-w-384! mx-auto px-4 pb-3">
-        <x-site.header.nav />
-    </x-site.layout.container>
+    <div class="hidden bg-white xl:block">
+        <x-site.layout.container class="max-w-384! mx-auto px-4 pb-3">
+            <x-site.header.nav />
+        </x-site.layout.container>
+    </div>
+    </header>
+
+    <div class="fixed inset-0 z-30 bg-black/50 xl:hidden" x-show="open" x-cloak @click="open = false"
+        x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-150"
+        x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" aria-hidden="true"></div>
 </div>

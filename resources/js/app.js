@@ -110,6 +110,101 @@ document.addEventListener("alpine:init", () => {
     const prefersReducedMotion = () =>
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    Alpine.data("siteHeader", () => ({
+        open: false,
+        reveal: false,
+        scrolled: false,
+        navHeight: 82,
+
+        init() {
+            this.scrolled = window.scrollY > 80;
+
+            this.$nextTick(() => {
+                this.navHeight = this.$refs.nav.scrollHeight;
+            });
+        },
+
+        syncScroll() {
+            this.scrolled = window.scrollY > 80;
+        },
+
+        syncNavHeight() {
+            this.navHeight = this.$refs.nav.scrollHeight;
+        },
+
+        toggleMenu() {
+            if (this.open) {
+                this.closeMenu();
+                return;
+            }
+
+            const menu = this.$refs.mobileMenu;
+
+            if (menu && !prefersReducedMotion()) {
+                menu.style.opacity = "0";
+                menu.style.transform = "translateY(-8px) scale(0.98)";
+            }
+
+            this.open = true;
+
+            this.$nextTick(() => this.animateMenuIn());
+        },
+
+        animateMenuIn() {
+            const menu = this.$refs.mobileMenu;
+
+            if (!menu || prefersReducedMotion()) return;
+
+            const items = menu.querySelectorAll("[data-mobile-nav-item]");
+
+            items.forEach((item) => {
+                item.style.opacity = "0";
+                item.style.transform = "translateY(12px)";
+            });
+
+            animate(
+                menu,
+                { opacity: [0, 1], y: [-8, 0], scale: [0.98, 1] },
+                { type: spring, duration: 0.4, bounce: 0.2 },
+            );
+
+            animate(
+                items,
+                { opacity: [0, 1], y: [12, 0] },
+                {
+                    delay: stagger(0.04, { startDelay: 0.06 }),
+                    duration: 0.3,
+                    ease: "easeOut",
+                    onComplete: () => {
+                        items.forEach((item) => {
+                            item.style.opacity = "";
+                            item.style.transform = "";
+                        });
+                    },
+                },
+            );
+        },
+
+        closeMenu() {
+            const menu = this.$refs.mobileMenu;
+
+            if (!menu || prefersReducedMotion() || !this.open) {
+                this.open = false;
+                return;
+            }
+
+            animate(
+                menu,
+                { opacity: [1, 0], y: [0, -8], scale: [1, 0.98] },
+                { duration: 0.18, ease: "easeIn" },
+            ).then(() => {
+                this.open = false;
+                menu.style.opacity = "";
+                menu.style.transform = "";
+            });
+        },
+    }));
+
     Alpine.data("scrollReveal", (keyframes = {}) => ({
         init() {
             if (prefersReducedMotion()) return;

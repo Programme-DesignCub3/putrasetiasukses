@@ -9,10 +9,8 @@
     ];
 @endphp
 
-<div class="contents" x-data="{ open: false, reveal: false, scrolled: false, navHeight: 82 }"
-    @keydown.escape.window="open = false" @resize.window="navHeight = $refs.nav.scrollHeight"
-    x-init="scrolled = window.scrollY > 80; $nextTick(() => navHeight = $refs.nav.scrollHeight)"
-    @scroll.window="scrolled = window.scrollY > 80">
+<div class="contents" x-data="siteHeader" @keydown.escape.window="closeMenu()" @resize.window="syncNavHeight()"
+    @scroll.window="syncScroll()">
     <header class="sticky top-0 z-40 bg-white shadow-sm" @mouseenter="reveal = true" @mouseleave="reveal = false"
         @focusin="reveal = true" @focusout="if (!$el.contains($event.relatedTarget)) reveal = false">
     <x-site.header.note />
@@ -21,7 +19,7 @@
             <div class="clamp-[gap,2,4] flex min-w-0 flex-1 items-center">
                 <button
                     class="clamp-[size,9,10] inline-flex shrink-0 items-center justify-center rounded-lg border border-zinc-200 text-black transition hover:bg-zinc-50 xl:hidden"
-                    type="button" @click="open = !open" :aria-expanded="open" aria-controls="mobile-menu"
+                    type="button" @click="toggleMenu()" :aria-expanded="open" aria-controls="mobile-menu"
                     aria-label="{{ __('site.navigation.menu') }}">
                     <x-lucide-menu class="size-5" x-show="!open" />
                     <x-lucide-x class="size-5" x-show="open" x-cloak />
@@ -51,19 +49,16 @@
         </div>
     </x-site.layout.container>
 
-    <div class="border-t border-zinc-200 bg-white xl:hidden" id="mobile-menu" x-show="open" x-cloak
-        x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2"
-        x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150"
-        x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2"
-        @click.outside="open = false">
+    <div class="border-t border-zinc-200 bg-white xl:hidden" id="mobile-menu" x-ref="mobileMenu" x-show="open" x-cloak
+        @click.outside="closeMenu()">
         <nav class="max-w-384! clamp-[px,4,6] clamp-[py,3,4] mx-auto" aria-label="Navigasi mobile">
-            <div class="mb-3 border-b border-zinc-200 pb-3 lg:hidden">
+            <div class="mb-3 border-b border-zinc-200 pb-3 lg:hidden" data-mobile-nav-item>
                 <x-site.header.search id="header-search-mobile" />
             </div>
 
             <div class="clamp-[gap,1,1.5] flex flex-col">
                 @foreach ($navigation as $item)
-                    <a href="{{ $item['url'] }}" @class([
+                    <a href="{{ $item['url'] }}" data-mobile-nav-item @class([
                         'flex items-center justify-between rounded-xl clamp-[px,3,4] clamp-[py,2.5,3] text-[0.8125rem] font-semibold uppercase tracking-wide transition',
                         'bg-brand-red text-white shadow-sm' => request()->routeIs(
                             '*.' . $item['key']),
@@ -89,7 +84,7 @@
 
     <div class="hidden xl:block" :style="{ height: navHeight + 'px' }" aria-hidden="true"></div>
 
-    <div class="fixed inset-0 z-30 bg-black/50 xl:hidden" x-show="open" x-cloak @click="open = false"
+    <div class="fixed inset-0 z-30 bg-black/50 xl:hidden" x-show="open" x-cloak @click="closeMenu()"
         x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0"
         x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-150"
         x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" aria-hidden="true"></div>

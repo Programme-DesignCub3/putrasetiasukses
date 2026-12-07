@@ -49,7 +49,7 @@
         </div>
     </x-site.layout.container>
 
-    <div class="border-t border-zinc-200 bg-white xl:hidden" id="mobile-menu" x-ref="mobileMenu" x-show="open" x-cloak
+    <div class="absolute inset-x-0 top-full border-t border-zinc-200 bg-white xl:hidden" id="mobile-menu" x-ref="mobileMenu" x-show="open" x-cloak
         @click.outside="closeMenu()">
         <nav class="max-w-384! clamp-[px,4,6] clamp-[py,3,4] mx-auto" aria-label="Navigasi mobile">
             <div class="mb-3 border-b border-zinc-200 pb-3 lg:hidden" data-mobile-nav-item>

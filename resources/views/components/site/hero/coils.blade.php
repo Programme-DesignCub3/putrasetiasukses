@@ -1,14 +1,12 @@
 {{-- Hero ala client: teks rata kiri di atas foto, CTA merah 2 baris + chevron. --}}
 @props([
-    'image' => 'assets/home/hero-steel-1920.webp',
-    'imageSmall' => 'assets/home/hero-steel-960.webp',
+    'image' => 'assets/home/header.jpg',
 ])
 
 <x-site.layout.container class="max-w-368! clamp-[mt,2,4] clamp-[px,3,8]">
     <div class="relative flex clamp-[min-h,26rem,34rem] items-center overflow-hidden rounded-xl text-white">
         <img class="absolute inset-0 -z-10 size-full object-cover" src="{{ asset($image) }}"
-            srcset="{{ asset($imageSmall) }} 960w, {{ asset($image) }} 1920w" sizes="100vw" width="1920"
-            height="1080" loading="eager" fetchpriority="high" decoding="async" alt="">
+            width="1248" height="754" loading="eager" fetchpriority="high" decoding="async" alt="">
         <div class="absolute inset-0 -z-10 bg-black/45 sm:bg-linear-to-r sm:from-black/70 sm:via-black/30 sm:to-transparent"></div>
 
         <div class="relative clamp-[px,5,22] clamp-[py,8,12] w-full max-w-4xl">

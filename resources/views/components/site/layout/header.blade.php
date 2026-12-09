@@ -29,10 +29,10 @@
                     <x-site.logo />
                 </a>
                 <div class="min-w-0 uppercase leading-tight">
-                    <p class="clamp-[text,0.72rem,1.75rem] font-semibold leading-tight text-zinc-950">
+                    <p class="clamp-[text,0.72rem,1.75rem] font-display font-semibold leading-tight text-zinc-950">
                         PT Putra Setia Sukses Bersama
                     </p>
-                    <p class="clamp-[text,0.55rem,sm] mt-0.5 text-zinc-600">
+                    <p class="clamp-[text,0.55rem,sm] font-body mt-0.5 text-zinc-600">
                         {{ __('site.tagline') }}
                     </p>
                 </div>

@@ -10,7 +10,7 @@
                 <h1 class="clamp-[text,2xl,5xl] max-w-4xl font-black leading-tight">{{ $headline }}</h1>
             @endif
             @if (!empty($subheadline))
-                <div class="clamp-[text,sm,lg] mt-3 max-w-3xl font-medium leading-relaxed text-white/90">{!! $subheadline !!}</div>
+                <div class="font-body clamp-[text,sm,lg] mt-3 max-w-3xl font-medium leading-relaxed text-white/90">{!! $subheadline !!}</div>
             @endif
         </div>
     </div>

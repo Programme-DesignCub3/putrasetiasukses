@@ -7,7 +7,7 @@
                 Trusted Steel
                 <br>Solution Since <span class="text-brand-red-light">1993</span>
             </h1>
-            <p class="clamp-[text,sm,xl] mt-4 max-w-2xl font-medium leading-relaxed text-white/90">
+            <p class="font-body clamp-[text,sm,xl] mt-4 max-w-2xl font-medium leading-relaxed text-white/90">
                 Your Trusted Partner for Quality Steel Materials
             </p>
 

@@ -16,7 +16,7 @@
                 Trusted Steel
                 <br>Solutions Since <span class="text-brand-red-light">1993</span>
             </h1>
-            <p class="text-[clamp(0.95rem,1.4vw,1.2rem)] mt-3 max-w-xl font-semibold leading-snug text-white/95">
+            <p class="font-body text-[clamp(0.95rem,1.4vw,1.2rem)] mt-3 max-w-xl font-semibold leading-snug text-white/95">
                 Your Trusted Partner for Quality Steel Materials.
             </p>
 

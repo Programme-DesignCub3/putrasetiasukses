@@ -18,6 +18,6 @@
         </h{{ $level }}>
 
         @if ($subtitle)
-            <div @class(['clamp-[text,sm,base] mt-2 leading-relaxed', $subtitleClass])>{!! $subtitle !!}</div>
+            <div @class(['font-body clamp-[text,sm,base] mt-2 leading-relaxed', $subtitleClass])>{!! $subtitle !!}</div>
         @endif
 </div>

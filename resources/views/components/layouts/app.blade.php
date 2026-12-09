@@ -43,7 +43,7 @@
     @livewireStyles
 </head>
 
-<body {{ $attributes->merge(['class' => 'font-montserrat']) }} data-image-fallback="{{ asset('assets/placeholder-image.svg') }}">
+<body {{ $attributes->merge(['class' => 'font-sans']) }} data-image-fallback="{{ asset('assets/placeholder-image.svg') }}">
     <x-site.layout.header />
 
     {{ $slot }}

@@ -80,7 +80,6 @@ class ProjectCategoryForm
                                         SpatieMediaLibraryFileUpload::make('category_image')
                                             ->label(__('admin.form.project_category.image'))
                                             ->collection(ProjectCategory::ImageCollection)
-                                            ->required()
                                             ->image()
                                             ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                                             ->maxSize(5120),

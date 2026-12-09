@@ -26,7 +26,6 @@ class PartnerForm
                             ->schema([
                                 TextInput::make('name')
                                     ->label(__('admin.form.partner.company_name'))
-                                    ->required()
                                     ->maxLength(255)
                                     ->placeholder(__('admin.form.partner.company_placeholder')),
                                 Toggle::make('is_active')
